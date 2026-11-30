@@ -195,21 +195,32 @@ export function PixelPaintApp({
       className="grid w-full h-full border border-[var(--border-ink)] touch-none"
       style={{gridTemplateColumns: `repeat(${GRID_SIZE}, minmax(0, 1fr))`}}
       role="grid"
-      aria-label="16 by 16 pixel drawing canvas"
+      aria-label="Kanvas gambar pixel 16 kali 16"
+      onPointerMove={(e) => {
+        if (!isDrawing) return;
+        const target = document.elementFromPoint(e.clientX, e.clientY);
+        const cell = target?.closest<HTMLElement>('[data-pixel-idx]');
+        if (!cell) return;
+        const idx = Number(cell.dataset.pixelIdx);
+        if (Number.isInteger(idx) && idx >= 0 && idx < GRID_SIZE * GRID_SIZE) {
+          applyToolAt(idx, false);
+        }
+      }}
     >
       {pixels.map((color, idx) => (
         <button
           key={idx}
           type="button"
+          data-pixel-idx={idx}
           onPointerDown={(e) => {
             e.preventDefault();
+            if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
             setIsDrawing(true);
             applyToolAt(idx, true);
           }}
-          onPointerEnter={() => {
-            if (isDrawing) applyToolAt(idx, false);
-          }}
-          aria-label={`Pixel cell ${idx + 1}`}
+          aria-label={`Sel pixel ${idx + 1}`}
           style={{backgroundColor: color}}
           className={`w-full h-full block p-0 focus-visible:outline-1 focus-visible:outline-[var(--border-ink)] ${
             showGrid ? 'border-[0.5px] border-[#343B37]/15' : ''

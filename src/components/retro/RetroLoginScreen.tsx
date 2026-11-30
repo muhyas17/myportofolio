@@ -1,4 +1,4 @@
-import {useRef, useState, type FormEvent} from 'react';
+import {useEffect, useRef, useState, type FormEvent} from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -58,6 +58,16 @@ export function RetroLoginScreen() {
   const [chimeEnabled, setChimeEnabled] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Focus automatically only on desktop/pointer-fine devices so mobile keyboard doesn't jump open on load
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isDesktopPointer =
+      window.matchMedia?.('(pointer: fine)').matches && window.innerWidth >= 768;
+    if (isDesktopPointer) {
+      inputRef.current?.focus();
+    }
+  }, []);
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const trimmed = nameInput.replace(/\s+/g, ' ').trim();
@@ -84,17 +94,9 @@ export function RetroLoginScreen() {
   };
 
   return (
-    <main className="min-h-dvh flex flex-col justify-between gap-4 p-4 sm:p-6">
+    <main className="min-h-dvh flex flex-col justify-between gap-3 px-3.5 py-3.5 sm:p-6">
       {/* Top Utility Controls */}
-      <header className="w-full max-w-6xl mx-auto flex items-center justify-between gap-2 shrink-0">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 border-2 border-[#0a0c16] bg-[#121626]/75 font-pixel-hud text-[9px] text-[#f4f1de] shadow-[2px_2px_0px_#0a0c16]">
-          <span
-            className="w-2 h-2 bg-[var(--accent-sage)] inline-block"
-            aria-hidden="true"
-          />
-          <span>1P READY</span>
-        </span>
-
+      <header className="w-full max-w-6xl mx-auto flex items-center justify-end gap-2 shrink-0">
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
@@ -104,7 +106,7 @@ export function RetroLoginScreen() {
                 ? 'Matikan nada startup 8-bit'
                 : 'Nyalakan nada startup 8-bit'
             }
-            title={chimeEnabled ? 'Startup Chime: On' : 'Startup Chime: Off'}
+            title={chimeEnabled ? 'Suara Pembuka: Aktif' : 'Suara Pembuka: Nonaktif'}
             className="retro-control-btn min-h-[36px] px-2.5 py-1.5 flex items-center gap-1.5 font-gui text-xs font-semibold whitespace-nowrap shrink-0"
           >
             {chimeEnabled ? (
@@ -120,8 +122,8 @@ export function RetroLoginScreen() {
             onClick={toggleTheme}
             aria-label={
               theme === 'light'
-                ? 'Switch to Charcoal Dark Mode'
-                : 'Switch to Sage Light Mode'
+                ? 'Ubah ke mode gelap CRT Dark'
+                : 'Ubah ke mode terang Cream Light'
             }
             className="retro-control-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 font-gui text-xs font-semibold whitespace-nowrap shrink-0"
           >
@@ -142,17 +144,17 @@ export function RetroLoginScreen() {
         </div>
       </header>
 
-      {/* Center Retro Classic OS Login Stack */}
+      {/* Center Retro OS Login Stack */}
       <div className="w-full flex-1 flex items-center justify-center py-2">
         <motion.section
           initial={{opacity: 0, scale: 0.96, y: 10}}
           animate={{opacity: 1, scale: 1, y: 0}}
           transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-          className="w-full max-w-[340px] sm:max-w-[360px] flex flex-col items-center text-center gap-4"
-          aria-label="Halaman Login Pengunjung"
+          className="w-full max-w-[330px] sm:max-w-[376px] flex flex-col items-center text-center gap-3.5 sm:gap-4"
+          aria-label="Halaman Masuk Pengunjung"
         >
-          {/* Center Default Web Brand Logo */}
-          <div className="w-48 sm:w-56 -my-3 select-none flex items-center justify-center">
+          {/* Center Brand Logo */}
+          <div className="w-32 sm:w-44 md:w-48 -my-1 select-none flex items-center justify-center">
             <img
               src={BRAND_LOGO_URL}
               alt="Logo Retro Arcade"
@@ -161,17 +163,17 @@ export function RetroLoginScreen() {
           </div>
 
           {/* Display Name & Prompt */}
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <h1 className="font-pixel-display text-2xl sm:text-3xl font-bold text-[#f4f1de] [text-shadow:2px_2px_0px_#0a0c16] leading-tight">
               {OWNER_PROFILE.displayName}
             </h1>
-            <p className="font-gui text-[11px] text-[#e5e9f0] [text-shadow:1px_1px_0px_#0a0c16]">
-              Masukkan nama Anda untuk masuk
+            <p className="inline-block px-2.5 py-0.5 border border-[#0a0c16]/70 bg-[#121626]/65 font-gui text-[10px] sm:text-[11px] text-[#f4f1de]">
+              Kenalan dulu yuk — masukkan namamu
             </p>
           </div>
 
           {/* Inline Input + Retro Submit Arrow Button */}
-          <form onSubmit={handleSubmit} noValidate className="w-full space-y-2.5">
+          <form onSubmit={handleSubmit} noValidate className="w-full space-y-2">
             <div className="flex items-stretch gap-2 w-full">
               <label htmlFor="visitor-name-input" className="sr-only">
                 Nama Pengunjung
@@ -194,8 +196,7 @@ export function RetroLoginScreen() {
                     setValidationError(null);
                   }
                 }}
-                placeholder="Nama pengunjung..."
-                autoFocus
+                placeholder="Tulis nama panggilanmu..."
                 aria-invalid={Boolean(validationError)}
                 aria-describedby={
                   validationError ? 'visitor-name-error' : undefined
@@ -204,7 +205,7 @@ export function RetroLoginScreen() {
               />
               <button
                 type="submit"
-                aria-label="Press Start · Masuk ke Workspace"
+                aria-label="Masuk ke Ruang Kerja Portofolio"
                 title="Masuk"
                 className="retro-pixel-btn bg-[var(--accent-sage)] text-[#141826] w-[44px] min-h-[42px] shrink-0 flex items-center justify-center"
               >
@@ -224,9 +225,9 @@ export function RetroLoginScreen() {
             )}
           </form>
 
-          {/* Centered Quick Route Switcher (Retro Switch-User Strip) */}
-          <div className="pt-1 flex flex-col items-center gap-2">
-            <span className="font-gui text-[10px] text-[#dce2ee] [text-shadow:1px_1px_0px_#0a0c16]">
+          {/* Centered Quick Route Switcher */}
+          <div className="pt-0.5 flex flex-col items-center gap-2">
+            <span className="px-2 py-0.5 bg-[#121626]/60 border border-[#0a0c16]/60 font-gui text-[10px] text-[#e5e9f0]">
               Atau langsung buka halaman:
             </span>
             <div className="flex flex-wrap items-center justify-center gap-1.5">
@@ -256,23 +257,18 @@ export function RetroLoginScreen() {
         </motion.section>
       </div>
 
-      {/* Bottom OS Wordmark (Retro Edition) */}
-      <footer className="w-full max-w-6xl mx-auto flex items-center justify-center pb-1 shrink-0">
-        <div className="inline-flex items-center gap-2 px-3 py-1">
+      {/* Bottom OS Wordmark */}
+      <footer className="w-full max-w-6xl mx-auto flex items-center justify-center pb-0.5 shrink-0">
+        <div className="inline-flex items-center justify-center gap-2 px-3 py-1 text-center">
           <img
             src={BRAND_LOGO_URL}
             alt=""
             aria-hidden="true"
-            className="w-7 h-7 object-contain shrink-0 drop-shadow-[2px_2px_0px_#0a0c16] [image-rendering:pixelated]"
+            className="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0 drop-shadow-[2px_2px_0px_#0a0c16] [image-rendering:pixelated]"
           />
-          <div className="flex items-baseline gap-1.5 [text-shadow:2px_2px_0px_#0a0c16]">
-            <span className="font-pixel-display text-lg sm:text-xl font-bold text-[#f4f1de]">
-              Retro Arcade
-            </span>
-            <span className="font-gui text-[11px] font-bold text-[var(--accent-yellow)]">
-              16-Bit OS
-            </span>
-          </div>
+          <span className="font-pixel-display text-base sm:text-xl font-bold text-[#f4f1de] [text-shadow:2px_2px_0px_#0a0c16]">
+            Retro Arcade
+          </span>
         </div>
       </footer>
     </main>

@@ -81,7 +81,12 @@ export function SnakeGameApp({
 
   const dirRef = useRef<Direction>('RIGHT');
   const queuedDirRef = useRef<Direction>('RIGHT');
+  const foodRef = useRef<Point>(food);
   const audioCtxRef = useRef<AudioContext | null>(null);
+
+  useEffect(() => {
+    foodRef.current = food;
+  }, [food]);
 
   const playBeep = useCallback(
     (freq: number, duration = 0.08) => {
@@ -130,8 +135,10 @@ export function SnakeGameApp({
 
   const resetAndStart = useCallback(() => {
     const startSnake = [...INITIAL_SNAKE];
+    const nextFood = spawnFood(startSnake);
     setSnake(startSnake);
-    setFood(spawnFood(startSnake));
+    foodRef.current = nextFood;
+    setFood(nextFood);
     setScore(0);
     dirRef.current = 'RIGHT';
     queuedDirRef.current = 'RIGHT';
@@ -213,7 +220,9 @@ export function SnakeGameApp({
           nextHead.y < 0 ||
           nextHead.y >= BOARD_SIZE;
 
-        const willEat = nextHead.x === food.x && nextHead.y === food.y;
+        const currentFood = foodRef.current;
+        const willEat =
+          nextHead.x === currentFood.x && nextHead.y === currentFood.y;
         const bodyToCheck = willEat ? prevSnake : prevSnake.slice(0, -1);
         const hitSelf = bodyToCheck.some(
           (seg) => seg.x === nextHead.x && seg.y === nextHead.y,
@@ -229,6 +238,9 @@ export function SnakeGameApp({
         if (!willEat) {
           nextSnake.pop();
         } else {
+          const nextFood = spawnFood(nextSnake);
+          foodRef.current = nextFood;
+          setFood(nextFood);
           setScore((s) => {
             const nextScore = s + 10;
             setBestScore((b) => {
@@ -242,7 +254,6 @@ export function SnakeGameApp({
             });
             return nextScore;
           });
-          setFood(spawnFood(nextSnake));
           playBeep(660, 0.07);
         }
         return nextSnake;
@@ -250,7 +261,7 @@ export function SnakeGameApp({
     }, SPEED_MS[speed].ms);
 
     return () => window.clearInterval(tick);
-  }, [gameState, food, playBeep, speed]);
+  }, [gameState, playBeep, speed]);
 
   const arenaBoard = (
     <div

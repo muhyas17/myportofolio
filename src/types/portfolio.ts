@@ -5,6 +5,8 @@ export type ThemeMode = 'light' | 'dark';
 export interface OwnerProfile {
   displayName: string;
   handle: string;
+  age?: number;
+  phone?: string;
   roleTitle: string;
   location: string;
   currentStage: string;
@@ -60,7 +62,7 @@ export interface JourneyStage {
 
 export interface SkillItem {
   name: string;
-  category: 'Frontend' | 'Backend & Tools' | 'Design & Pixel';
+  category: 'Jaringan & Linux' | 'Pemrograman & Web' | 'Desain & Tools';
   levelUnits: number; // 1 to 5
   levelText: string;
 }

@@ -9,11 +9,11 @@ import {ImageWithFallback} from '../components/retro/ImageWithFallback';
 import {PixelFolderIcon} from '../components/retro/PixelIcons';
 import {ProjectInspectorModal} from '../components/retro/ProjectInspectorModal';
 
-const CATEGORIES: ProjectCategory[] = [
-  'All',
-  'Web Dev',
-  'UI / Pixel',
-  'School / PKL',
+const CATEGORIES: {value: ProjectCategory; label: string; slug: string}[] = [
+  {value: 'All', label: 'Semua', slug: 'Semua_Proyek'},
+  {value: 'Web Dev', label: 'Web Dev', slug: 'Web_Dev'},
+  {value: 'UI / Pixel', label: 'UI & Pixel', slug: 'UI_Pixel'},
+  {value: 'School / PKL', label: 'Sekolah & PKL', slug: 'Sekolah_PKL'},
 ];
 
 export function PortfolioView() {
@@ -45,16 +45,14 @@ export function PortfolioView() {
       ? PROJECTS_LIST.length
       : PROJECTS_LIST.filter((p) => p.category === cat).length;
 
-  const folderSlug =
-    activeCategory === 'All'
-      ? 'All_Projects'
-      : activeCategory.replace(/[\s/]+/g, '_');
+  const activeCategoryMeta =
+    CATEGORIES.find((c) => c.value === activeCategory) ?? CATEGORIES[0];
 
   return (
     <div className="min-h-screen pb-24">
       <main className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 py-4 space-y-6">
         <AppWindow
-          title="Cartridge_Explorer.exe — Portfolio Archive"
+          title="Arsip_Karya.exe — Koleksi Proyek"
           icon={<PixelFolderIcon className="w-4 h-4" />}
           accent="blue"
           showWindowControls={false}
@@ -69,12 +67,12 @@ export function PortfolioView() {
                 </h1>
                 <p className="font-body text-xs sm:text-sm text-[var(--text-muted)]">
                   {hasVisitorName
-                    ? `Selamat meninjau, ${visitorName}. Klik proyek untuk melihat detail.`
-                    : 'Klik proyek untuk membuka inspektor detail.'}
+                    ? `Hai ${visitorName}, klik salah satu proyek untuk melihat detail pengerjaannya.`
+                    : 'Klik salah satu proyek untuk melihat detail pengerjaannya.'}
                 </p>
               </div>
               <span className="font-pixel-hud text-[10px] text-[var(--text-muted)] tabular-nums">
-                {filteredProjects.length} / {PROJECTS_LIST.length} ITEMS
+                {filteredProjects.length} / {PROJECTS_LIST.length} PROYEK
               </span>
             </div>
 
@@ -83,13 +81,13 @@ export function PortfolioView() {
               <div className="flex-1 retro-bevel-sunken px-3 py-1.5 font-body text-xs flex items-center gap-2 min-w-0">
                 <FolderOpen className="w-4 h-4 shrink-0 text-[var(--text-muted)]" />
                 <span className="truncate">
-                  C:\Arcade\Portfolio\{folderSlug}
+                  Workspace / Portofolio / {activeCategoryMeta.slug}
                 </span>
               </div>
 
               <div className="relative md:w-72">
                 <label htmlFor="portfolio-search" className="sr-only">
-                  Search projects
+                  Cari proyek
                 </label>
                 <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
@@ -110,21 +108,21 @@ export function PortfolioView() {
               aria-label="Filter kategori proyek"
             >
               {CATEGORIES.map((cat) => {
-                const active = activeCategory === cat;
+                const active = activeCategory === cat.value;
                 return (
                   <button
-                    key={cat}
+                    key={cat.value}
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setActiveCategory(cat)}
+                    onClick={() => setActiveCategory(cat.value)}
                     className={`min-h-[38px] px-3 py-1.5 font-gui text-[11px] font-bold border-2 whitespace-nowrap shrink-0 transition-colors ${
                       active
                         ? 'bg-[var(--accent-yellow)] text-[#1c221e] border-[var(--border-ink)]'
                         : 'retro-control-btn'
                     }`}
                   >
-                    {cat} ({countByCategory(cat)})
+                    {cat.label} ({countByCategory(cat.value)})
                   </button>
                 );
               })}
@@ -136,19 +134,19 @@ export function PortfolioView() {
             {/* Sidebar Directory Tree (Desktop) */}
             <aside
               className="hidden lg:block lg:col-span-3 xl:col-span-2 border-r-2 border-[var(--border-ink)] bg-[var(--surface-panel)]/50 p-4 space-y-2"
-              aria-label="Directory Tree"
+              aria-label="Kategori Proyek"
             >
               <div className="font-pixel-hud text-[9px] text-[var(--text-muted)] pb-1">
-                DIRECTORY TREE
+                KATEGORI
               </div>
               <ul className="space-y-1 font-gui text-[11px]">
                 {CATEGORIES.map((cat) => {
-                  const active = activeCategory === cat;
+                  const active = activeCategory === cat.value;
                   return (
-                    <li key={cat}>
+                    <li key={cat.value}>
                       <button
                         type="button"
-                        onClick={() => setActiveCategory(cat)}
+                        onClick={() => setActiveCategory(cat.value)}
                         className={`w-full flex items-center justify-between px-2.5 py-2 border-2 text-left transition-colors ${
                           active
                             ? 'bg-[var(--accent-sage)] text-[#1c221e] border-[var(--border-ink)] font-bold'
@@ -161,10 +159,10 @@ export function PortfolioView() {
                           ) : (
                             <Folder className="w-4 h-4 shrink-0" />
                           )}
-                          <span className="truncate">{cat}</span>
+                          <span className="truncate">{cat.label}</span>
                         </span>
                         <span className="tabular-nums opacity-75">
-                          {countByCategory(cat)}
+                          {countByCategory(cat.value)}
                         </span>
                       </button>
                     </li>
@@ -248,10 +246,10 @@ export function PortfolioView() {
                           <button
                             type="button"
                             onClick={() => setInspectedProject(project)}
-                            className="w-full retro-control-btn py-2 px-3 font-gui text-[11px] font-bold flex items-center justify-center gap-2"
+                            className="w-full retro-control-btn min-h-[38px] py-2 px-3 font-gui text-[11px] font-bold flex items-center justify-center gap-2"
                           >
                             <FolderOpen className="w-3.5 h-3.5" />
-                            <span>Inspect Project</span>
+                            <span>Lihat Detail</span>
                           </button>
                         </div>
                       </div>
@@ -263,15 +261,15 @@ export function PortfolioView() {
           </div>
         </AppWindow>
 
-        <footer className="retro-window px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-gui text-[var(--text-muted)]">
-          <span>Retro Arcade Workspace · {OWNER_PROFILE.displayName}</span>
+        <footer className="hidden sm:flex retro-window px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs font-gui text-[var(--text-muted)]">
+          <span>Retro Arcade · {OWNER_PROFILE.displayName}</span>
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => navigate('/')}
               className="hover:underline text-[var(--text-primary)]"
             >
-              Desktop Home
+              Home
             </button>
             <button
               type="button"

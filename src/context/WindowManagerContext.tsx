@@ -8,9 +8,15 @@ import {
 } from 'react';
 import type {DesktopWindowState, HomeWindowId} from '../types/portfolio';
 
+interface WindowOpenTrigger {
+  id: HomeWindowId;
+  seq: number;
+}
+
 interface WindowManagerContextValue {
   windows: DesktopWindowState[];
   activeWindowId: HomeWindowId | null;
+  lastOpenTrigger: WindowOpenTrigger | null;
   focusWindow: (id: HomeWindowId) => void;
   openWindow: (id: HomeWindowId) => void;
   closeWindow: (id: HomeWindowId) => void;
@@ -34,13 +40,14 @@ function clampPositionToViewport(x: number, y: number, width: number) {
 
 function createInitialWindows(): DesktopWindowState[] {
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
-  const welcomeWidth = vw < 1200 ? 540 : 640;
-  const welcomeX = Math.max(258, Math.min(340, vw - welcomeWidth - 24));
+  const safeDesktopW = Math.max(1024, vw);
+  const welcomeWidth = safeDesktopW < 1200 ? 540 : 640;
+  const welcomeX = Math.max(258, Math.min(340, safeDesktopW - welcomeWidth - 24));
 
   return [
     {
       id: 'welcome',
-      title: 'Player_Profile.exe — Intro',
+      title: 'Halo_Pengunjung.exe — Intro',
       shortLabel: 'Welcome',
       accentToken: 'sage',
       isOpen: true,
@@ -54,8 +61,8 @@ function createInitialWindows(): DesktopWindowState[] {
     },
     {
       id: 'projects',
-      title: 'Featured_Carts.dir — Works',
-      shortLabel: 'Featured Works',
+      title: 'Karya_Pilihan.dir — Proyek',
+      shortLabel: 'Karya Pilihan',
       accentToken: 'blue',
       isOpen: false,
       isMinimized: false,
@@ -63,13 +70,13 @@ function createInitialWindows(): DesktopWindowState[] {
       zIndex: 19,
       x: 300,
       y: 52,
-      width: Math.min(560, vw - 290),
+      width: Math.min(560, safeDesktopW - 290),
       minHeight: 300,
     },
     {
       id: 'quest_activities',
-      title: 'Quest_Stages.app — Progress',
-      shortLabel: 'Quest Log',
+      title: 'Jejak_Belajar.app — Perjalanan',
+      shortLabel: 'Jejak Belajar',
       accentToken: 'yellow',
       isOpen: false,
       isMinimized: false,
@@ -77,13 +84,13 @@ function createInitialWindows(): DesktopWindowState[] {
       zIndex: 18,
       x: 280,
       y: 78,
-      width: Math.min(560, vw - 290),
+      width: Math.min(560, safeDesktopW - 290),
       minHeight: 280,
     },
     {
       id: 'retro_quiz',
-      title: 'Arcade_Quiz.app — Trivia',
-      shortLabel: 'Arcade Quiz',
+      title: 'Arcade_Quiz.app — Kuis',
+      shortLabel: 'Kuis Arcade',
       accentToken: 'lavender',
       isOpen: false,
       isMinimized: false,
@@ -91,7 +98,7 @@ function createInitialWindows(): DesktopWindowState[] {
       zIndex: 17,
       x: 340,
       y: 66,
-      width: Math.min(500, vw - 290),
+      width: Math.min(500, safeDesktopW - 290),
       minHeight: 298,
     },
     {
@@ -150,6 +157,8 @@ export function WindowManagerProvider({children}: {children: ReactNode}) {
   const [activeWindowId, setActiveWindowId] = useState<HomeWindowId | null>(
     'welcome',
   );
+  const [lastOpenTrigger, setLastOpenTrigger] =
+    useState<WindowOpenTrigger | null>(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -181,6 +190,7 @@ export function WindowManagerProvider({children}: {children: ReactNode}) {
 
   const openWindow = useCallback((id: HomeWindowId) => {
     setActiveWindowId(id);
+    setLastOpenTrigger((prev) => ({id, seq: (prev?.seq ?? 0) + 1}));
     setWindows((prev) => {
       const nextZ = getNextZ(prev);
       return prev.map((w) => {
@@ -293,6 +303,7 @@ export function WindowManagerProvider({children}: {children: ReactNode}) {
       value={{
         windows,
         activeWindowId,
+        lastOpenTrigger,
         focusWindow,
         openWindow,
         closeWindow,

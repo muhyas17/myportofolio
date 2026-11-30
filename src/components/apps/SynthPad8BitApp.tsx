@@ -39,6 +39,11 @@ export function SynthPad8BitApp({
   const audioCtxRef = useRef<AudioContext | null>(null);
   const loopTimerRef = useRef<number | null>(null);
   const stepIndexRef = useRef(0);
+  const activeLoopIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    activeLoopIdRef.current = activeLoopId;
+  }, [activeLoopId]);
 
   const playFrequency = useCallback(
     (freq: number, duration = 0.22) => {
@@ -89,10 +94,12 @@ export function SynthPad8BitApp({
       setActivePad(index);
       playFrequency(NOTE_PADS[index].freq, 0.25);
       window.setTimeout(() => {
-        setActivePad((curr) => (curr === index && !activeLoopId ? null : curr));
+        setActivePad((curr) =>
+          curr === index && !activeLoopIdRef.current ? null : curr,
+        );
       }, 180);
     },
-    [playFrequency, activeLoopId],
+    [playFrequency],
   );
 
   useEffect(() => {
@@ -188,7 +195,7 @@ export function SynthPad8BitApp({
             value={volume}
             onChange={(e) => setVolume(Number(e.target.value))}
             aria-label="Synth volume"
-            className={`${isMaximized ? 'w-32 sm:w-40' : 'w-16'} accent-[#63AFA5]`}
+            className={`${isMaximized ? 'w-32 sm:w-40' : 'w-20 sm:w-24'} accent-[#63AFA5]`}
           />
         </label>
       </div>

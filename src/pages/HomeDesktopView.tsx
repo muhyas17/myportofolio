@@ -1,6 +1,7 @@
-import {useRef, useState, type ReactNode} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {
   ArrowRight,
+  FileText,
   FolderOpen,
   Gamepad2,
   Mail,
@@ -13,7 +14,6 @@ import {
   JOURNEY_STAGES,
   OWNER_PROFILE,
   PROJECTS_LIST,
-  SELECTED_ACTIVITIES,
 } from '../data/portfolioData';
 import type {HomeWindowId, RoutePath} from '../types/portfolio';
 import {PixelPaintApp} from '../components/apps/PixelPaintApp';
@@ -21,6 +21,7 @@ import {RetroQuizApp} from '../components/apps/RetroQuizApp';
 import {SnakeGameApp} from '../components/apps/SnakeGameApp';
 import {SynthPad8BitApp} from '../components/apps/SynthPad8BitApp';
 import {AppWindow} from '../components/retro/AppWindow';
+import {CVModal} from '../components/retro/CVModal';
 import {GreetingTypewriterModal} from '../components/retro/GreetingTypewriterModal';
 import {ImageWithFallback} from '../components/retro/ImageWithFallback';
 import {PixelHudMeter} from '../components/retro/PixelHudMeter';
@@ -50,6 +51,7 @@ export function HomeDesktopView() {
   const {
     windows,
     activeWindowId,
+    lastOpenTrigger,
     focusWindow,
     openWindow,
     closeWindow,
@@ -59,7 +61,7 @@ export function HomeDesktopView() {
   } = useWindowManager();
 
   const [selectedShortcut, setSelectedShortcut] = useState<string | null>(null);
-  const [questTab, setQuestTab] = useState<'quest' | 'activities'>('quest');
+  const [cvOpen, setCvOpen] = useState(false);
   const mobileWindowRefs = useRef<Partial<Record<HomeWindowId, HTMLDivElement | null>>>({});
 
   const featuredProjects = PROJECTS_LIST.filter((p) => p.featured).slice(0, 3);
@@ -160,12 +162,12 @@ export function HomeDesktopView() {
                     isMaximized ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
                   }`}
                 >
-                  Halo {guestName}, selamat datang di portofolio kami!
+                  Halo {guestName}, selamat datang di portofolio saya!
                 </h1>
                 <p className="font-body text-xs sm:text-sm leading-relaxed text-[var(--text-primary)]">
-                  Kamu bisa melihat-lihat profil, perjalanan belajar, proyek yang
-                  pernah dikerjakan, hingga mencoba mini-app retro yang ada di
-                  ruang kerja ini.
+                  Di sini kamu bisa melihat profil singkat, pengalaman PKL,
+                  daftar proyek yang pernah dibuat, sampai mencoba mini-app
+                  retro bawaan.
                 </p>
                 <p className="font-gui text-[11px] font-semibold text-[var(--text-muted)]">
                   {OWNER_PROFILE.displayName} · {OWNER_PROFILE.roleTitle}
@@ -249,6 +251,15 @@ export function HomeDesktopView() {
 
                 <button
                   type="button"
+                  onClick={() => setCvOpen(true)}
+                  className="retro-pixel-btn bg-[var(--accent-sage)] text-[#141826] px-3.5 py-2 font-gui text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  <FileText className="w-3.5 h-3.5 shrink-0" />
+                  <span>Lihat CV</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => navigate('/contact')}
                   className="retro-control-btn px-3.5 py-2 font-gui text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
@@ -272,14 +283,14 @@ export function HomeDesktopView() {
           >
             <div className="flex items-center justify-between gap-2 pb-2 border-b-2 border-[var(--border-ink)]/15">
               <span className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
-                FEATURED ARCHIVE ({featuredProjects.length})
+                KARYA PILIHAN ({featuredProjects.length})
               </span>
               <button
                 type="button"
                 onClick={() => navigate('/portfolio')}
                 className="font-gui text-xs font-semibold text-[var(--text-primary)] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
               >
-                <span>Open Explorer</span>
+                <span>Lihat Semua</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -354,120 +365,63 @@ export function HomeDesktopView() {
             }
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[var(--border-ink)]/15">
-              <div
-                className="flex items-center gap-1.5"
-                role="tablist"
-                aria-label="Quest Log and Activities Tabs"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={questTab === 'quest'}
-                  onClick={() => setQuestTab('quest')}
-                  className={`px-2.5 py-1 font-gui text-[11px] font-bold border-2 whitespace-nowrap ${
-                    questTab === 'quest'
-                      ? 'bg-[var(--accent-yellow)] text-[#1c221e] border-[var(--border-ink)]'
-                      : 'retro-control-btn'
-                  }`}
-                >
-                  Quest Log ({JOURNEY_STAGES.length})
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={questTab === 'activities'}
-                  onClick={() => setQuestTab('activities')}
-                  className={`px-2.5 py-1 font-gui text-[11px] font-bold border-2 whitespace-nowrap ${
-                    questTab === 'activities'
-                      ? 'bg-[var(--accent-lavender)] text-[#1c221e] border-[var(--border-ink)]'
-                      : 'retro-control-btn'
-                  }`}
-                >
-                  Activities ({SELECTED_ACTIVITIES.length})
-                </button>
-              </div>
+              <span className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
+                JEJAK BELAJAR ({JOURNEY_STAGES.length} TAHAP)
+              </span>
 
               <button
                 type="button"
                 onClick={() => navigate('/about')}
                 className="font-gui text-xs font-semibold text-[var(--text-primary)] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
               >
-                <span>Full Bio</span>
+                <span>Lihat Profil</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            {questTab === 'quest' ? (
-              <div
-                className={
-                  isMaximized
-                    ? 'grid grid-cols-1 md:grid-cols-3 gap-4'
-                    : 'space-y-3'
-                }
-              >
-                {JOURNEY_STAGES.map((stage, index) => (
-                  <div
-                    key={stage.id}
-                    className={
-                      isMaximized
-                        ? 'retro-bevel-sunken p-4 space-y-3 flex flex-col justify-between'
-                        : 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-ink)]/15 last:border-b-0 last:pb-0'
-                    }
-                  >
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex items-center gap-2 text-xs font-gui text-[var(--text-muted)]">
-                        <span className="font-pixel-hud text-[9px] text-[var(--text-primary)]">
-                          {stage.phase}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>{stage.period}</span>
-                      </div>
-                      <div className="font-pixel-display font-bold text-sm sm:text-base text-[var(--text-primary)]">
-                        {stage.title}
-                      </div>
-                      {isMaximized && (
-                        <p className="font-body text-xs leading-relaxed text-[var(--text-muted)] pt-1">
-                          {stage.description}
-                        </p>
-                      )}
-                    </div>
-                    <div className="shrink-0">
-                      <PixelHudMeter
-                        value={stage.progressUnits}
-                        tone={index === 2 ? 'yellow' : 'sage'}
-                        label={stage.statusLabel}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <ul
-                className={
-                  isMaximized
-                    ? 'grid grid-cols-1 md:grid-cols-3 gap-4'
-                    : 'space-y-2'
-                }
-              >
-                {SELECTED_ACTIVITIES.map((act) => (
-                  <li
-                    key={act.id}
-                    className="retro-bevel-sunken p-3 sm:p-4 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2 text-xs font-gui text-[var(--text-muted)]">
-                      <span>{act.category}</span>
-                      <span className="tabular-nums">{act.period}</span>
+            <div
+              className={
+                isMaximized
+                  ? 'grid grid-cols-1 md:grid-cols-3 gap-4'
+                  : 'space-y-3'
+              }
+            >
+              {JOURNEY_STAGES.map((stage, index) => (
+                <div
+                  key={stage.id}
+                  className={
+                    isMaximized
+                      ? 'retro-bevel-sunken p-4 space-y-3 flex flex-col justify-between'
+                      : 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-ink)]/15 last:border-b-0 last:pb-0'
+                  }
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2 text-xs font-gui text-[var(--text-muted)]">
+                      <span className="font-pixel-hud text-[9px] text-[var(--text-primary)]">
+                        {stage.phase}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{stage.period}</span>
                     </div>
                     <div className="font-pixel-display font-bold text-sm sm:text-base text-[var(--text-primary)]">
-                      {act.title}
+                      {stage.title}
                     </div>
-                    <p className="font-body text-xs leading-relaxed text-[var(--text-muted)]">
-                      {act.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            )}
+                    {isMaximized && (
+                      <p className="font-body text-xs leading-relaxed text-[var(--text-muted)] pt-1">
+                        {stage.description}
+                      </p>
+                    )}
+                  </div>
+                  <div className="shrink-0">
+                    <PixelHudMeter
+                      value={stage.progressUnits}
+                      tone={index === 2 ? 'yellow' : 'sage'}
+                      label={stage.statusLabel}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         );
 
@@ -519,16 +473,22 @@ export function HomeDesktopView() {
     }
   };
 
+  useEffect(() => {
+    if (!lastOpenTrigger) return;
+    if (typeof window === 'undefined' || window.innerWidth >= 1024) return;
+    const timer = window.setTimeout(() => {
+      const target = mobileWindowRefs.current[lastOpenTrigger.id];
+      if (target) {
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [lastOpenTrigger]);
+
   const navigateRouteShortcut = (path: RoutePath) => navigate(path);
 
   const handleMobileOpenWindow = (id: HomeWindowId) => {
     openWindow(id);
-    window.setTimeout(() => {
-      const target = mobileWindowRefs.current[id];
-      if (target) {
-        target.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-    }, 60);
   };
 
   return (
@@ -616,11 +576,11 @@ export function HomeDesktopView() {
               ARCADE LAUNCHER
             </span>
             <span className="font-gui text-[10px] text-[var(--text-muted)]">
-              Tap to Open
+              Ketuk untuk buka
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
             {(
               [
                 {
@@ -630,16 +590,10 @@ export function HomeDesktopView() {
                   action: () => handleMobileOpenWindow('welcome'),
                 },
                 {
-                  id: 'projects' as HomeWindowId,
-                  label: 'Projects',
-                  icon: <PixelFolderIcon className="w-6 h-6" />,
-                  action: () => handleMobileOpenWindow('projects'),
-                },
-                {
-                  id: 'quest_activities' as HomeWindowId,
-                  label: 'Quest Log',
-                  icon: <PixelStarQuestIcon className="w-6 h-6" />,
-                  action: () => handleMobileOpenWindow('quest_activities'),
+                  id: null,
+                  label: 'About',
+                  icon: <PixelUserBadgeIcon className="w-6 h-6" />,
+                  action: () => navigateRouteShortcut('/about'),
                 },
                 {
                   id: 'pixel_paint' as HomeWindowId,
@@ -664,24 +618,6 @@ export function HomeDesktopView() {
                   label: '8-Bit Synth',
                   icon: <PixelSynthIcon className="w-6 h-6" />,
                   action: () => handleMobileOpenWindow('synth_8bit'),
-                },
-                {
-                  id: null,
-                  label: 'About',
-                  icon: <PixelUserBadgeIcon className="w-6 h-6" />,
-                  action: () => navigateRouteShortcut('/about'),
-                },
-                {
-                  id: null,
-                  label: 'All Works',
-                  icon: <PixelArchiveIcon className="w-6 h-6" />,
-                  action: () => navigateRouteShortcut('/portfolio'),
-                },
-                {
-                  id: null,
-                  label: 'Contact',
-                  icon: <PixelMailIcon className="w-6 h-6" />,
-                  action: () => navigateRouteShortcut('/contact'),
                 },
               ] as const
             ).map((item) => {
@@ -712,10 +648,11 @@ export function HomeDesktopView() {
           </div>
         </section>
 
-        {/* Active Mobile/Tablet Windows */}
+        {/* Active Mobile/Tablet Windows (most recently opened/focused first) */}
         <div className="space-y-5">
           {windows
             .filter((win) => win.isOpen && !win.isMinimized)
+            .sort((a, b) => b.zIndex - a.zIndex)
             .map((win) => (
               <div
                 key={win.id}
@@ -729,28 +666,19 @@ export function HomeDesktopView() {
                   icon={getWindowIcon(win.id)}
                   accent={win.accentToken}
                   isActive={activeWindowId === win.id}
-                  onClose={
-                    win.id === 'welcome' ? undefined : () => closeWindow(win.id)
-                  }
-                  showWindowControls={win.id !== 'welcome'}
+                  onMinimize={() => minimizeWindow(win.id)}
+                  onClose={() => closeWindow(win.id)}
+                  showWindowControls
                 >
                   {renderWindowBody(win.id)}
                 </AppWindow>
               </div>
             ))}
         </div>
-
-        <footer className="retro-window p-3.5 text-center space-y-1">
-          <p className="font-pixel-display font-bold text-sm">
-            Retro Arcade Workspace
-          </p>
-          <p className="font-gui text-[10px] text-[var(--text-muted)]">
-            {OWNER_PROFILE.displayName}
-          </p>
-        </footer>
       </div>
 
       <GreetingTypewriterModal />
+      <CVModal isOpen={cvOpen} onClose={() => setCvOpen(false)} />
     </main>
   );
 }

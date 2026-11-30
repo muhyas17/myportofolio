@@ -43,7 +43,6 @@ export function DesktopTaskbar() {
   const {
     windows,
     activeWindowId,
-    focusWindow,
     openWindow,
     minimizeWindow,
     cascadeWindows,
@@ -115,7 +114,7 @@ export function DesktopTaskbar() {
     if (!isMinimized && activeWindowId === id) {
       minimizeWindow(id);
     } else {
-      focusWindow(id);
+      openWindow(id);
     }
   };
 
@@ -143,15 +142,15 @@ export function DesktopTaskbar() {
                 </span>
                 <span className="font-body text-[11px] opacity-85 block truncate">
                   {hasVisitorName
-                    ? `Player: ${visitorName}`
-                    : 'Free Play Mode'}
+                    ? `Halo, ${visitorName}`
+                    : 'Mode Tamu'}
                 </span>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setStartOpen(false)}
-              aria-label="Close Start Menu"
+              aria-label="Tutup Menu Start"
               className="retro-control-btn w-6 h-6 flex items-center justify-center shrink-0"
             >
               <X className="w-3.5 h-3.5" />
@@ -160,7 +159,7 @@ export function DesktopTaskbar() {
 
           <div className="p-2 space-y-1 max-h-[calc(100dvh-132px)] overflow-y-auto retro-scroll">
             <p className="px-2 py-1 font-pixel-hud text-[9px] text-[var(--text-muted)]">
-              PRIMARY PAGES
+              HALAMAN UTAMA
             </p>
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -193,7 +192,7 @@ export function DesktopTaskbar() {
             <div className="my-2 border-t-2 border-[var(--border-ink)] opacity-25" />
 
             <p className="px-2 py-1 font-pixel-hud text-[9px] text-[var(--text-muted)]">
-              DESKTOP APPS
+              APLIKASI DESKTOP
             </p>
             {windows.map((win) => (
               <button
@@ -231,47 +230,15 @@ export function DesktopTaskbar() {
                   <span className="truncate">{win.shortLabel}</span>
                 </span>
                 <span className="text-[11px] text-[var(--text-muted)]">
-                  {win.isOpen && !win.isMinimized ? 'Open' : 'Launch'}
+                  {win.isOpen && !win.isMinimized ? 'Terbuka' : 'Buka'}
                 </span>
               </button>
             ))}
 
             <div className="my-2 border-t-2 border-[var(--border-ink)] opacity-25" />
 
-            <div className="grid grid-cols-2 gap-1.5 pt-1">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="retro-control-btn px-2 py-2 text-xs font-gui font-medium flex items-center justify-center gap-1.5 whitespace-nowrap"
-              >
-                {theme === 'light' ? (
-                  <>
-                    <Moon className="w-3.5 h-3.5" />
-                    <span>CRT Dark</span>
-                  </>
-                ) : (
-                  <>
-                    <Sun className="w-3.5 h-3.5" />
-                    <span>Cream Light</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setStartOpen(false);
-                  navigate('/');
-                  lockScreen();
-                }}
-                className="retro-control-btn px-2 py-2 text-xs font-gui font-medium flex items-center justify-center gap-1.5 whitespace-nowrap"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                <span>{hasVisitorName ? 'Ubah Nama' : 'Isi Nama'}</span>
-              </button>
-            </div>
-
             {currentPath === '/' && (
-              <div className="grid grid-cols-2 gap-1.5 mt-1">
+              <div className="grid grid-cols-2 gap-1.5 pt-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -306,8 +273,22 @@ export function DesktopTaskbar() {
               className="w-full retro-control-btn px-2.5 py-2 text-xs font-gui flex items-center justify-center gap-1.5 whitespace-nowrap mt-1"
             >
               <span>
-                {isPetVisible ? 'Hide NekoBit Pet' : 'Show NekoBit Pet'}
+                {isPetVisible ? 'Sembunyikan NekoBit' : 'Tampilkan NekoBit'}
               </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setStartOpen(false);
+                navigate('/');
+                lockScreen();
+              }}
+              aria-label="Kembali ke layar login"
+              className="w-full retro-control-btn px-2.5 py-2 text-xs font-gui font-medium flex items-center justify-center gap-1.5 whitespace-nowrap mt-1"
+            >
+              <Lock className="w-3.5 h-3.5 shrink-0" />
+              <span>Layar Login</span>
             </button>
           </div>
         </div>
@@ -363,7 +344,7 @@ export function DesktopTaskbar() {
               })
           ) : (
             <span className="font-gui text-[11px] text-[var(--text-muted)] truncate">
-              Route: {currentPath}
+              Halaman: {currentPath}
             </span>
           )}
         </div>

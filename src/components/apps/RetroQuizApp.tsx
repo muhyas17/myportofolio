@@ -49,13 +49,13 @@ export function RetroQuizApp({isMaximized = false}: {isMaximized?: boolean}) {
       <div className={shellClass}>
         <div className={`retro-bevel-sunken ${isMaximized ? 'p-6 md:p-8 space-y-3' : 'p-4 space-y-2'}`}>
           <p className="font-pixel-hud text-[9px] text-[var(--text-muted)]">
-            INTERACTIVE TRIVIA · {total} QUESTIONS
+            KUIS RINGAN · {total} SOAL
           </p>
           <h3 className={`font-pixel-display font-bold ${isMaximized ? 'text-2xl sm:text-3xl' : 'text-lg'}`}>
-            Kuis Retro GUI & Profil
+            Kuis Web & Retro GUI
           </h3>
           <p className={`font-body leading-relaxed text-[var(--text-muted)] ${isMaximized ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'}`}>
-            5 pertanyaan singkat seputar profil, prinsip desain klasik, dan web modern.
+            5 pertanyaan singkat seputar pengembangan web modern, audio 8-bit, dan desain antarmuka klasik.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export function RetroQuizApp({isMaximized = false}: {isMaximized?: boolean}) {
       <div className={shellClass}>
         <div className={`retro-bevel-sunken ${isMaximized ? 'p-6 md:p-8 space-y-4' : 'p-4 space-y-3'}`}>
           <p className="font-pixel-hud text-[9px] text-[var(--text-muted)]">
-            QUIZ COMPLETED
+            HASIL KUIS
           </p>
           <h3 className={`font-pixel-display font-bold tabular-nums ${isMaximized ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
             Skor: {score} / {total}
@@ -91,8 +91,8 @@ export function RetroQuizApp({isMaximized = false}: {isMaximized?: boolean}) {
           />
           <p className={`font-body text-[var(--text-muted)] ${isMaximized ? 'text-sm sm:text-base' : 'text-xs sm:text-sm'}`}>
             {score >= 4
-              ? 'Mantap! Anda memahami konsep Retro Arcade Workspace dengan baik.'
-              : 'Terima kasih sudah mencoba. Silakan jelajahi halaman About & Portfolio.'}
+              ? 'Mantap! Pengetahuanmu soal web modern dan desain retro sudah oke banget.'
+              : 'Makasih sudah main. Coba jelajahi halaman About & Portfolio juga ya!'}
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export function RetroQuizApp({isMaximized = false}: {isMaximized?: boolean}) {
             className="retro-pixel-btn bg-[var(--accent-yellow)] text-[#1c221e] px-5 py-2.5 font-gui text-xs font-bold inline-flex items-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Play Again</span>
+            <span>Main Lagi</span>
           </button>
         </div>
       </div>
@@ -192,7 +192,7 @@ export function RetroQuizApp({isMaximized = false}: {isMaximized?: boolean}) {
             className="retro-pixel-btn bg-[var(--accent-yellow)] text-[#252B27] px-4 py-2 font-gui text-xs font-bold inline-flex items-center gap-1.5"
           >
             <span>
-              {currentIdx + 1 < total ? 'Next Question' : 'Lihat Skor Akhir'}
+              {currentIdx + 1 < total ? 'Soal Berikutnya' : 'Lihat Skor Akhir'}
             </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>

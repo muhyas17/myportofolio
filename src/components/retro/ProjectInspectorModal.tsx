@@ -41,13 +41,13 @@ export function ProjectInspectorModal({
           <div className="flex items-center gap-2 min-w-0">
             <PixelFolderIcon className="w-5 h-5 shrink-0" />
             <h2 className="font-pixel-display font-bold text-base truncate">
-              Project_Inspector.exe — {project.title}
+              Detail_Proyek.exe — {project.title}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close project details"
+            aria-label="Tutup detail proyek"
             className="retro-control-btn w-7 h-7 flex items-center justify-center shrink-0"
           >
             <X className="w-4 h-4 stroke-[2.5]" />
@@ -82,7 +82,7 @@ export function ProjectInspectorModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t-2 border-[var(--border-ink)]/20">
             <div className="retro-bevel-sunken p-4 space-y-2">
               <h4 className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
-                PROBLEM & GOAL
+                LATAR BELAKANG & TUJUAN
               </h4>
               <p className="font-body text-xs sm:text-sm leading-relaxed text-[var(--text-primary)]">
                 {project.problemAndGoal}
@@ -91,7 +91,7 @@ export function ProjectInspectorModal({
 
             <div className="retro-bevel-sunken p-4 space-y-2">
               <h4 className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
-                TECHNOLOGIES
+                TEKNOLOGI
               </h4>
               <p className="font-body text-xs sm:text-sm leading-relaxed text-[var(--text-primary)]">
                 {project.technologies.join(' · ')}
@@ -101,7 +101,7 @@ export function ProjectInspectorModal({
 
           <div className="space-y-2">
             <h4 className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
-              DEVELOPMENT PROCESS
+              PROSES PENGERJAAN
             </h4>
             <ol className="space-y-2 list-decimal list-inside font-body text-xs sm:text-sm leading-relaxed text-[var(--text-primary)]">
               {project.developmentProcess.map((step, i) => (
@@ -127,11 +127,11 @@ export function ProjectInspectorModal({
                 <button
                   type="button"
                   disabled
-                  title="Tautan demo belum diisi pada entri placeholder"
+                  title="Tautan demo belum ditambahkan"
                   className="retro-control-btn px-3.5 py-2 font-gui text-[11px] opacity-60 cursor-not-allowed inline-flex items-center gap-1.5"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Demo (N/A)</span>
+                  <span>Demo Belum Ada</span>
                 </button>
               )}
 
@@ -143,17 +143,17 @@ export function ProjectInspectorModal({
                   className="retro-control-btn px-4 py-2 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
                 >
                   <Github className="w-3.5 h-3.5" />
-                  <span>Source</span>
+                  <span>Kode Sumber</span>
                 </a>
               ) : (
                 <button
                   type="button"
                   disabled
-                  title="Tautan repositori belum diisi pada entri placeholder"
+                  title="Tautan repositori belum ditambahkan"
                   className="retro-control-btn px-3.5 py-2 font-gui text-[11px] opacity-60 cursor-not-allowed inline-flex items-center gap-1.5"
                 >
                   <Github className="w-3.5 h-3.5" />
-                  <span>Source (N/A)</span>
+                  <span>Kode Belum Ada</span>
                 </button>
               )}
             </div>
@@ -163,7 +163,7 @@ export function ProjectInspectorModal({
               onClick={onClose}
               className="retro-control-btn px-4 py-2 font-gui text-[11px] font-bold"
             >
-              Close
+              Tutup
             </button>
           </div>
         </div>

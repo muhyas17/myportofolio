@@ -17,88 +17,91 @@ import projectRetroMailImg from '../assets/images/project_retromail_app_17958179
 import retroDeskHeroImg from '../assets/images/retro_desk_hero_1795817929268.jpg';
 
 export const OWNER_PROFILE: OwnerProfile = {
-  displayName: 'Kreator Portofolio',
-  handle: '@kreator.retro',
-  roleTitle: 'Frontend & UI Developer',
-  location: 'Indonesia',
-  currentStage: 'Lulusan SMK · Persiapan Kuliah',
-  headline: 'Antarmuka web modern bernuansa komputasi klasik.',
+  displayName: 'Muhammad Yazdan',
+  handle: '@my_btr17',
+  age: 18,
+  phone: '085692208315',
+  roleTitle: 'Siswa SMK TKJ · Multimedia & Web',
+  location: 'Cileungsi, Bogor — Indonesia',
+  currentStage: 'SMK Al-Hadiid 1 Cileungsi · 18 Tahun',
+  headline:
+    'Memadukan keahlian jaringan TKJ, desain multimedia, dan pemrograman web.',
   shortBio:
-    'Lulusan SMK Rekayasa Perangkat Lunak yang berfokus pada pengembangan frontend, antarmuka retro-modern, dan produk web yang terstruktur.',
+    'Pelajar SMK Al-Hadiid 1 Cileungsi (18 tahun) jurusan TKJ dengan pengalaman PKL di bagian Multimedia Rodja TV (Hafava Travel).',
   extendedIntro:
-    'Portofolio bergaya komputer klasik yang merangkum perjalanan belajar selama di SMK, pengalaman Praktik Kerja Lapangan (PKL), hingga persiapan studi lanjut di bidang teknologi web.',
+    'Halo, saya Muhammad Yazdan (18 tahun), siswa di SMK Al-Hadiid 1 Cileungsi dengan minat di bidang jaringan komputer, multimedia, dan pengembangan web. Ruang portofolio ini merangkum perjalanan sekolah, pengalaman PKL di Rodja TV (Hafava Travel), keahlian teknis, serta CV yang bisa langsung dilihat atau dicetak.',
   backgroundStory:
-    'Ketertarikan pada antarmuka klasik berawal dari kejelasan, kesederhanaan, dan responsivitas aplikasi desktop lama, lalu dipadukan dengan teknologi web modern.',
+    'Selama menempuh pendidikan TKJ di SMK, saya mendalami empat pilar utama: konfigurasi MikroTik memakai Winbox, pengelolaan server Debian dan Linux, desain grafis dengan Canva, serta pemrograman web dan dasar bahasa seperti HTML, CSS, PHP, Python, dan pengenalan Java. Pengalaman PKL di tim multimedia Rodja TV (Hafava Travel) juga melatih saya bekerja rapi dan komunikatif.',
   avatarUrl: avatarRetroCreatorImg,
   deskHeroUrl: retroDeskHeroImg,
-  email: 'halo.portofolio@example.com',
-  githubUrl: 'https://github.com/placeholder-username',
-  githubHandle: 'github.com/kreator-retro',
+  email: 'muhyazmybtr@gmail.com',
+  githubUrl: 'https://github.com/repos',
+  githubHandle: 'github.com/repos',
   socialLinks: [
     {
-      label: 'GitHub',
-      handle: 'github.com/kreator-retro',
-      url: 'https://github.com/placeholder-username',
-      isPlaceholder: true,
-    },
-    {
-      label: 'LinkedIn',
-      handle: 'linkedin.com/in/kreator-retro',
-      url: 'https://linkedin.com',
-      isPlaceholder: true,
-    },
-    {
       label: 'Instagram',
-      handle: '@kreator.retro',
-      url: 'https://instagram.com',
-      isPlaceholder: true,
+      handle: '@my_btr17',
+      url: 'https://www.instagram.com/my_btr17?avpt=MTVzeGtoamtwMzRsZg==',
+      isPlaceholder: false,
+    },
+    {
+      label: 'GitHub',
+      handle: 'github.com/repos',
+      url: 'https://github.com/repos',
+      isPlaceholder: false,
+    },
+    {
+      label: 'WhatsApp',
+      handle: '0856-9220-8315',
+      url: 'https://wa.me/6285692208315',
+      isPlaceholder: false,
     },
   ],
-  isPlaceholder: true,
+  isPlaceholder: false,
 };
 
 export const EDUCATION_HISTORY: EducationItem[] = [
   {
     id: 'edu-smk',
-    institution: 'SMK Negeri Kejuruan (RPL)',
-    program: 'Rekayasa Perangkat Lunak',
-    period: '2023 – 2026',
-    status: 'SMK Kejuruan',
+    institution: 'SMK Al-Hadiid 1 Cileungsi',
+    program: 'Teknik Komputer & Jaringan (TKJ)',
+    period: 'Sekarang',
+    status: 'Siswa Aktif',
     highlights: [
-      'Mempelajari pemrograman web modern, basis data relasional, serta perancangan UI/UX.',
-      'Menyelesaikan proyek akhir pengembangan aplikasi web secara kolaboratif bersama tim.',
+      'Mempelajari 4 pilar TKJ: konfigurasi MikroTik (Winbox), administrasi server Debian & Linux, desain grafis, serta web.',
+      'Mempelajari bahasa pemrograman PHP, HTML, CSS, Python, dan dasar-dasar Java.',
     ],
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
-    id: 'edu-higher',
-    institution: 'Persiapan Studi Lanjut',
-    program: 'Informatika / Sistem Informasi',
-    period: '2026 – Selanjutnya',
-    status: 'Persiapan Kuliah',
+    id: 'edu-smp',
+    institution: 'SMP Ponpes Darul Atsar Al-Islamy',
+    program: 'Pendidikan Menengah Pertama & Pesantren',
+    period: 'Alumni',
+    status: 'Lulus',
     highlights: [
-      'Memperdalam arsitektur frontend, aksesibilitas web, dan interaksi manusia-komputer.',
+      'Menyelesaikan jenjang SMP di lingkungan pondok pesantren dengan pembinaan karakter, kedisiplinan, dan kemandirian.',
     ],
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ];
 
 export const PKL_EXPERIENCES: PklExperience[] = [
   {
-    id: 'pkl-01',
-    company: 'Mitra Industri Digital',
-    role: 'Junior Frontend & UI Intern (PKL)',
-    division: 'Divisi Produk Web',
-    period: '6 Bulan',
+    id: 'pkl-rodja',
+    company: 'Rodja TV · Unit Hafava Travel',
+    role: 'Peserta PKL — Bagian Multimedia',
+    division: 'Divisi Multimedia (Hafava Travel)',
+    period: 'Program PKL',
     summary:
-      'Berkontribusi bersama tim engineering dalam membangun komponen antarmuka responsif dan menguji alur penggunaan aplikasi.',
+      'Menjalani Praktik Kerja Lapangan (PKL) di Rodja TV pada divisi multimedia, khususnya mendukung kebutuhan materi visual untuk unit travel umrah Hafava Travel.',
     responsibilities: [
-      'Mengimplementasikan rancangan antarmuka menjadi komponen React yang rapi dan konsisten.',
-      'Menguji kesesuaian tampilan di berbagai ukuran layar desktop, tablet, dan mobile.',
-      'Berkolaborasi menggunakan alur kerja Git dan tinjauan kode harian tim.',
+      'Merancang dan mengolah desain publikasi serta materi visual informasi travel umrah Hafava Travel menggunakan Canva.',
+      'Membantu penyiapan aset grafis dan dukungan produksi multimedia untuk kebutuhan publikasi tim.',
+      'Menyesuaikan tata letak visual agar informasi jadwal, paket, dan pengumuman mudah dibaca oleh audiens.',
     ],
-    toolsUsed: ['HTML/CSS', 'TypeScript', 'React', 'Tailwind CSS', 'Git'],
-    isPlaceholder: true,
+    toolsUsed: ['Canva', 'Desain Grafis', 'Multimedia', 'Konten Visual'],
+    isPlaceholder: false,
   },
 ];
 
@@ -106,44 +109,90 @@ export const JOURNEY_STAGES: JourneyStage[] = [
   {
     id: 'stage-01',
     phase: 'STAGE 01',
-    title: 'Fondasi Kejuruan SMK',
-    period: 'Tahun 1 – 2',
+    title: 'SMP Ponpes Darul Atsar Al-Islamy',
+    period: 'SMP / Pesantren',
     description:
-      'Logika pemrograman, semantic HTML, tata letak CSS, dan dasar desain UI.',
+      'Menempuh pendidikan menengah pertama sekaligus membangun dasar kedisiplinan dan kemandirian.',
     progressUnits: 5,
-    statusLabel: 'Selesai',
+    statusLabel: 'Lulus',
   },
   {
     id: 'stage-02',
     phase: 'STAGE 02',
-    title: 'Praktik Kerja Lapangan (PKL)',
-    period: 'Tahun 2 – 3',
+    title: 'PKL Multimedia — Rodja TV (Hafava Travel)',
+    period: 'Praktik Industri',
     description:
-      'Disiplin kerja tim industri, basis kode nyata, dan kualitas responsif.',
+      'Terjun langsung di bagian multimedia Rodja TV untuk membantu kebutuhan visual unit travel umrah Hafava Travel.',
     progressUnits: 5,
-    statusLabel: 'Tercapai',
+    statusLabel: 'Tuntas',
   },
   {
     id: 'stage-03',
     phase: 'STAGE 03',
-    title: 'Eksplorasi Karya & Transisi Kuliah',
-    period: 'Saat Ini',
+    title: 'SMK Al-Hadiid 1 Cileungsi (TKJ)',
+    period: 'Sekarang',
     description:
-      'Pendalaman TypeScript, arsitektur aplikasi web, dan persiapan studi lanjut.',
+      'Mendalami MikroTik (Winbox), Server Debian/Linux, desain grafis Canva, serta pemrograman PHP, HTML, CSS, Python, dan Java.',
     progressUnits: 4,
     statusLabel: 'Berjalan',
   },
 ];
 
 export const SKILLS_LIST: SkillItem[] = [
-  {name: 'HTML5 & Semantic Markup', category: 'Frontend', levelUnits: 5, levelText: 'Mahir'},
-  {name: 'CSS3 & Tailwind CSS', category: 'Frontend', levelUnits: 4, levelText: 'Nyaman'},
-  {name: 'TypeScript & React', category: 'Frontend', levelUnits: 4, levelText: 'Nyaman'},
-  {name: 'Node.js & Express API', category: 'Backend & Tools', levelUnits: 3, levelText: 'Praktik'},
-  {name: 'Git & Kolaborasi', category: 'Backend & Tools', levelUnits: 4, levelText: 'Nyaman'},
-  {name: 'REST API & Validasi', category: 'Backend & Tools', levelUnits: 3, levelText: 'Praktik'},
-  {name: 'UI Layout & Design System', category: 'Design & Pixel', levelUnits: 4, levelText: 'Nyaman'},
-  {name: 'Retro GUI & Pixel Art', category: 'Design & Pixel', levelUnits: 4, levelText: 'Eksplorasi'},
+  {
+    name: 'Konfigurasi MikroTik (Winbox)',
+    category: 'Jaringan & Linux',
+    levelUnits: 4,
+    levelText: 'Praktik',
+  },
+  {
+    name: 'Server Debian & Sistem Linux',
+    category: 'Jaringan & Linux',
+    levelUnits: 4,
+    levelText: 'Praktik',
+  },
+  {
+    name: 'Dasar Jaringan & Manajemen IP',
+    category: 'Jaringan & Linux',
+    levelUnits: 4,
+    levelText: 'Praktik',
+  },
+  {
+    name: 'HTML & CSS (Web Design)',
+    category: 'Pemrograman & Web',
+    levelUnits: 4,
+    levelText: 'Terbiasa',
+  },
+  {
+    name: 'PHP (Web Dinamis)',
+    category: 'Pemrograman & Web',
+    levelUnits: 4,
+    levelText: 'Praktik',
+  },
+  {
+    name: 'Python & Dasar Java',
+    category: 'Pemrograman & Web',
+    levelUnits: 3,
+    levelText: 'Dasar–Praktik',
+  },
+  {
+    name: 'Desain Grafis (Canva)',
+    category: 'Desain & Tools',
+    levelUnits: 5,
+    levelText: 'Mahir',
+  },
+  {
+    name: 'Multimedia & Konten Publikasi',
+    category: 'Desain & Tools',
+    levelUnits: 4,
+    levelText: 'Praktik PKL',
+  },
+  {
+    name: 'Winbox & Terminal Debian',
+    category: 'Desain & Tools',
+    levelUnits: 4,
+    levelText: 'Praktik',
+  },
 ];
 
 export const WEB_TECH_STACK: WebTechItem[] = [
@@ -152,7 +201,7 @@ export const WEB_TECH_STACK: WebTechItem[] = [
     name: 'TypeScript',
     group: 'Bahasa Utama',
     roleLabel: '.ts / .tsx',
-    usage: 'Menjamin keamanan tipe data di komponen antarmuka, manajemen jendela OS, hingga backend server.',
+    usage: 'Menjaga konsistensi tipe data dari komponen antarmuka hingga API server.',
     tone: 'teal',
   },
   {
@@ -160,7 +209,7 @@ export const WEB_TECH_STACK: WebTechItem[] = [
     name: 'HTML5 & CSS3',
     group: 'Markup & Style',
     roleLabel: 'Custom Vars',
-    usage: 'Struktur semantik, efek bevel klasik Win95, scanline CRT, animasi 3D, serta tema Terang dan Gelap.',
+    usage: 'Struktur semantik, bevel klasik ala desktop 90-an, efek CRT, serta tema Gelap dan Terang.',
     tone: 'yellow',
   },
   {
@@ -168,7 +217,7 @@ export const WEB_TECH_STACK: WebTechItem[] = [
     name: 'React 19',
     group: 'Library UI',
     roleLabel: 'SPA & State',
-    usage: 'Mengelola jendela interaktif (drag, z-index, minimize), navigasi multi-halaman, dan state sesi.',
+    usage: 'Mengatur jendela interaktif (geser, z-index, minimize), navigasi halaman, dan status sesi.',
     tone: 'sage',
   },
   {
@@ -176,7 +225,7 @@ export const WEB_TECH_STACK: WebTechItem[] = [
     name: 'Tailwind CSS v4',
     group: 'Styling Grid',
     roleLabel: 'Utility-First',
-    usage: 'Menyusun grid adaptif, jarak konsisten, dan tata letak responsif antara desktop dan mobile.',
+    usage: 'Menyusun grid responsif, spasi rapi, dan tata letak yang pas di desktop maupun ponsel.',
     tone: 'lavender',
   },
   {
@@ -184,7 +233,7 @@ export const WEB_TECH_STACK: WebTechItem[] = [
     name: 'Node.js & Express',
     group: 'Backend Server',
     roleLabel: 'REST API',
-    usage: 'Melayani aplikasi dan memproses endpoint formulir kontak (/api/contact) dengan validasi dan rate-limit.',
+    usage: 'Melayani aplikasi dan memproses pengiriman pesan di halaman kontak (/api/contact).',
     tone: 'pink',
   },
   {
@@ -192,237 +241,209 @@ export const WEB_TECH_STACK: WebTechItem[] = [
     name: 'Vite, Motion & Browser API',
     group: 'Build & Native',
     roleLabel: 'Audio · Battery · Canvas',
-    usage: 'Bundler cepat, animasi gerak, serta API native untuk synth 8-bit, baterai 3-hati, Pixel Paint, dan Snake.',
+    usage: 'Bundler cepat, animasi halus, serta API bawaan browser untuk Synth 8-bit, baterai, Pixel Paint, dan Snake.',
     tone: 'yellow',
   },
 ];
 
-export const SELECTED_ACTIVITIES: ActivityItem[] = [
-  {
-    id: 'act-01',
-    title: 'Komunitas IT Sekolah',
-    category: 'Komunitas',
-    period: '2024 – 2025',
-    description:
-      'Berbagi materi dasar pembuatan halaman web statis dan tata letak responsif kepada anggota baru.',
-    isPlaceholder: true,
-  },
-  {
-    id: 'act-02',
-    title: 'Kompetisi & Desain Antarmuka',
-    category: 'Kompetisi',
-    period: '2025',
-    description:
-      'Merancang prototipe aplikasi layanan siswa bersama tim kecil dari tahap riset hingga antarmuka.',
-    isPlaceholder: true,
-  },
-  {
-    id: 'act-03',
-    title: 'Riset Sistem Desain Retro & Pixel HUD',
-    category: 'Riset Mandiri',
-    period: '2026',
-    description:
-      'Menerapkan pola bevel klasik 90-an agar tetap aksesibel, ringan, dan nyaman di layar sentuh.',
-    isPlaceholder: false,
-  },
-];
+export const SELECTED_ACTIVITIES: ActivityItem[] = [];
 
 export const CERTIFICATES_LIST: CertificateItem[] = [
   {
     id: 'cert-01',
     title: 'Sertifikat Praktik Kerja Lapangan (PKL)',
-    issuer: 'Mitra Industri Digital',
+    issuer: 'Rodja TV — Unit Hafava Travel',
     year: '2025',
-    category: 'Industri & PKL',
+    category: 'PKL Multimedia',
     credentialId: null,
     credentialUrl: null,
     summary:
-      'Menyelesaikan program Praktik Kerja Lapangan bidang pengembangan frontend web responsif.',
-    isPlaceholder: true,
+      'Menyelesaikan Praktik Kerja Lapangan (PKL) di divisi multimedia Rodja TV dengan fokus pembuatan desain dan publikasi visual Hafava Travel.',
+    isPlaceholder: false,
   },
   {
     id: 'cert-02',
-    title: 'Uji Kompetensi Keahlian (UKK) RPL',
-    issuer: 'SMK Kejuruan / LSP',
-    year: '2026',
-    category: 'Kompetensi Kejuruan',
+    title: 'Sertifikat Kompetensi Kejuruan TKJ (1)',
+    issuer: 'SMK Al-Hadiid 1 Cileungsi',
+    year: '2025',
+    category: 'Jaringan & Server',
     credentialId: null,
     credentialUrl: null,
     summary:
-      'Sertifikasi kompetensi perancangan basis data relasional dan pembangunan aplikasi web.',
-    isPlaceholder: true,
+      'Sertifikat pencapaian praktik kejuruan meliputi konfigurasi jaringan MikroTik (Winbox) dan administrasi server Debian Linux.',
+    isPlaceholder: false,
   },
   {
     id: 'cert-03',
-    title: 'Pelatihan Pemrograman Web Modern',
-    issuer: 'Program Pelatihan / Kompetisi',
+    title: 'Sertifikat Kompetensi Kejuruan TKJ (2)',
+    issuer: 'SMK Al-Hadiid 1 Cileungsi',
     year: '2025',
-    category: 'Pelatihan & Prestasi',
+    category: 'Web & Desain',
     credentialId: null,
     credentialUrl: null,
     summary:
-      'Pencapaian dalam pelatihan pengembangan antarmuka web modern dan kolaborasi tim.',
-    isPlaceholder: true,
+      'Sertifikat pencapaian praktik pembuatan desain grafis dan pengembangan halaman web dasar di program keahlian TKJ.',
+    isPlaceholder: false,
   },
 ];
 
 export const PROJECTS_LIST: ProjectItem[] = [
   {
     id: 'proj-01',
-    slug: 'retro-digital-workspace',
-    title: '[PLACEHOLDER] Retro Digital Workspace OS',
-    category: 'UI / Pixel',
+    slug: 'retro-arcade-portfolio',
+    title: 'Website Portofolio & CV Interaktif',
+    category: 'Web Dev',
     year: '2026',
     summary:
-      'Desktop portofolio berbasis web dengan manajemen jendela klasik, tema ganda Sage & Charcoal, serta 16-bit HUD.',
+      'Website portofolio pribadi Muhammad Yazdan bergaya komputer retro lengkap dengan fitur CV siap cetak, mini-app, dan tema Gelap/Terang.',
     problemAndGoal:
-      'Menghadirkan portofolio berkarakter OS klasik yang tetap mudah dibaca dan nyaman di layar sentuh.',
+      'Menyatukan profil pribadi, riwayat sekolah, pengalaman PKL, koleksi karya, serta CV dalam satu website yang unik namun tetap nyaman dibuka di HP maupun laptop.',
     developmentProcess: [
-      'Menyusun sistem warna ganda dengan uji kontras WCAG AA.',
-      'Membangun state manager jendela (drag, fokus z-index, minimize, cascade).',
-      'Menyesuaikan tata letak mobile agar rapi tanpa drag paksa.',
+      'Menyusun tampilan desktop retro klasik di layar besar dan tata letak ringkas khusus pengguna ponsel.',
+      'Menghubungkan data profil, pendidikan, keahlian TKJ, PKL, dan halaman CV yang bisa langsung dicetak ke PDF.',
+      'Menambahkan mini-app interaktif: Pixel Paint, Snake, Kuis Teknis, dan 8-Bit Synth.',
     ],
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Motion', 'Express'],
+    technologies: ['HTML', 'CSS', 'TypeScript', 'React', 'Tailwind CSS'],
     imageUrl: projectRetroOsImg,
     liveDemoUrl: null,
-    sourceCodeUrl: null,
+    sourceCodeUrl: 'https://github.com/repos',
     featured: true,
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'proj-02',
-    slug: 'school-archive-explorer',
-    title: '[PLACEHOLDER] Arsip Catatan & Tugas Kejuruan',
+    slug: 'pkl-multimedia-hafava-travel',
+    title: 'Karya Desain & Multimedia Hafava Travel (PKL)',
     category: 'School / PKL',
     year: '2025',
     summary:
-      'Katalog proyek dan modul praktikum SMK bergaya File Explorer dengan filter kategori dan pencarian instan.',
+      'Dokumentasi dan hasil karya desain visual untuk layanan travel umrah Hafava Travel selama PKL di bagian multimedia Rodja TV.',
     problemAndGoal:
-      'Memudahkan penelusuran catatan praktikum dan tugas akhir dalam satu antarmuka terstruktur.',
+      'Menyajikan informasi program dan layanan Hafava Travel dalam format visual yang jelas, rapi, dan menarik untuk dipublikasikan.',
     developmentProcess: [
-      'Mengelompokkan dokumen per mata pelajaran dan semester.',
-      'Menambahkan pencarian instan serta pratinjau metadata.',
+      'Mengolah materi promosi, poster informasi, dan aset konten menggunakan Canva.',
+      'Menjaga keselarasan warna, tipografi, dan hierarki informasi bersama tim multimedia Rodja TV.',
     ],
-    technologies: ['TypeScript', 'React', 'CSS Grid', 'JSON Data'],
+    technologies: ['Canva', 'Desain Grafis', 'Multimedia'],
     imageUrl: projectPixelExplorerImg,
     liveDemoUrl: null,
     sourceCodeUrl: null,
     featured: true,
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'proj-03',
-    slug: 'retromail-client-concept',
-    title: '[PLACEHOLDER] RetroMail Contact System',
-    category: 'Web Dev',
-    year: '2026',
-    summary:
-      'Klien komunikasi bergaya desktop klasik yang terhubung dengan endpoint Express untuk validasi dan pencatatan pesan.',
-    problemAndGoal:
-      'Menyediakan jalur validasi server nyata agar pesan pengunjung terverifikasi, bukan simulasi statis.',
-    developmentProcess: [
-      'Skema validasi input di frontend dan Express API.',
-      'Tombol salin email dan fallback mailto: bawaan perangkat.',
-    ],
-    technologies: ['Express', 'TypeScript', 'React', 'REST API'],
-    imageUrl: projectRetroMailImg,
-    liveDemoUrl: null,
-    sourceCodeUrl: null,
-    featured: true,
-    isPlaceholder: true,
-  },
-  {
-    id: 'proj-04',
-    slug: 'pkl-ui-component-kit',
-    title: '[PLACEHOLDER] UI Component Kit PKL',
+    slug: 'lab-mikrotik-debian-tkj',
+    title: 'Praktikum MikroTik (Winbox) & Server Debian',
     category: 'School / PKL',
     year: '2025',
     summary:
-      'Kumpulan komponen antarmuka (tombol, input, dialog, tabel responsif) yang disusun selama PKL.',
+      'Rangkaian praktik konfigurasi router MikroTik lewat Winbox serta layanan jaringan dasar menggunakan server Debian Linux di SMK.',
     problemAndGoal:
-      'Menjaga konsistensi ukuran tombol, fokus keyboard, dan spasi antar komponen proyek tim.',
+      'Memahami manajemen alamat IP, routing dasar, firewall/NAT, serta pengaturan layanan server berbasis Linux dari nol.',
     developmentProcess: [
-      'Audit status hover, active, disabled, dan focus-visible.',
-      'Dokumentasi penggunaan komponen untuk tim.',
+      'Melakukan konfigurasi antarmuka, DHCP, NAT, dan manajemen bandwidth dasar pada MikroTik via Winbox.',
+      'Menginstalasi serta mengonfigurasi layanan jaringan dan web server dasar pada sistem operasi Debian Linux.',
     ],
-    technologies: ['React', 'Tailwind CSS', 'Accessibility'],
+    technologies: ['MikroTik', 'Winbox', 'Debian Linux', 'Networking'],
     imageUrl: retroDeskHeroImg,
     liveDemoUrl: null,
     sourceCodeUrl: null,
+    featured: true,
+    isPlaceholder: false,
+  },
+  {
+    id: 'proj-04',
+    slug: 'latihan-pemrograman-web-smk',
+    title: 'Latihan Pemrograman Web & Dasar Aplikasi',
+    category: 'Web Dev',
+    year: '2025',
+    summary:
+      'Kumpulan latihan coding dan pembuatan halaman web menggunakan HTML, CSS, PHP, Python, serta pengenalan dasar bahasa Java.',
+    problemAndGoal:
+      'Melatih logika pemrograman terstruktur serta memahami alur pembuatan antarmuka hingga pemrosesan data di web.',
+    developmentProcess: [
+      'Membangun halaman web statis dan dinamis sederhana menggunakan HTML, CSS, dan PHP.',
+      'Mempelajari logika pemrograman dengan Python serta pengenalan konsep dasar di Java.',
+    ],
+    technologies: ['HTML', 'CSS', 'PHP', 'Python', 'Java'],
+    imageUrl: projectRetroMailImg,
+    liveDemoUrl: null,
+    sourceCodeUrl: 'https://github.com/repos',
     featured: false,
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ];
 
 export const RETRO_QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q-01',
-    topic: 'Profil & Tahap Belajar',
+    topic: 'MikroTik & Winbox',
     question:
-      'Apa fokus utama perjalanan belajar pemilik pada portofolio Retro Digital Workspace ini?',
+      'Menu apa di Winbox yang digunakan untuk membuat aturan NAT (masquerade) agar jaringan lokal bisa terhubung ke internet?',
     options: [
-      'Transisi dari pendidikan SMK & PKL menuju pendidikan tinggi di bidang teknologi web',
-      'Pengembangan sistem operasi kernel C++ untuk server mainframe',
-      'Jasa fotografi komersial pernikahan dan studio cetak',
+      'IP → Firewall → tab NAT',
+      'System → Identity → Reboot',
+      'Files → Backup → Restore',
     ],
     correctIndex: 0,
     explanation:
-      'Portofolio ini mendokumentasikan fondasi SMK, pengalaman Praktik Kerja Lapangan (PKL), dan persiapan studi lanjut.',
+      'Aturan srcnat dengan action masquerade diatur melalui menu IP > Firewall > NAT di Winbox.',
   },
   {
     id: 'q-02',
-    topic: 'Desain Retro GUI',
+    topic: 'Server Debian & Linux',
     question:
-      'Mengapa desain tombol klasik Windows 95 mudah dikenali saat ditekan?',
+      'Perintah dasar di terminal Debian/Linux untuk memperbarui daftar paket repositori sebelum menginstal aplikasi server adalah?',
     options: [
-      'Menggunakan efek shadow neon melingkar dan blur transparan',
-      'Membalik sudut bevel terang-gelap dan menggeser posisi konten 1-2px',
-      'Menghilangkan seluruh border saat kursor diarahkan ke tombol',
+      'sudo apt update',
+      'ipconfig /flushdns',
+      'mkdir /etc/network',
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     explanation:
-      'Efek raised dan sunken bevel membalik sisi highlight serta shadow sehingga memberi kesan tombol fisik yang benar-benar tertekan.',
+      'Perintah apt update menyinkronkan indeks paket terbaru dari repositori Debian sebelum instalasi atau upgrade.',
   },
   {
     id: 'q-03',
-    topic: 'Web Accessibility',
+    topic: 'HTML, CSS & PHP',
     question:
-      'Dalam antarmuka modern yang inklusif, mengapa status benar atau salah tidak boleh hanya mengandalkan warna merah/hijau?',
+      'Di antara HTML, CSS, dan PHP, mana yang dijalankan di sisi server (server-side) sebelum hasilnya dikirim ke browser?',
     options: [
-      'Agar pengguna dengan gangguan penglihatan warna tetap memahami status lewat teks dan ikon',
-      'Karena CSS tidak mendukung warna merah dan hijau secara bersamaan',
-      'Supaya ukuran file HTML menjadi lebih kecil dari 1 KB',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Menggabungkan warna dengan label teks dan ikon memastikan aksesibilitas WCAG bagi semua pengunjung.',
-  },
-  {
-    id: 'q-04',
-    topic: 'Web Audio 8-Bit',
-    question:
-      'Gelombang suara dasar mana yang paling identik dengan suara chiptune konsol game 8-bit klasik?',
-    options: [
-      'Sub-bass sinematik multi-layer Dolby',
-      'Square wave dan triangle wave dari oscillator sederhana',
-      'Rekaman orkestra akustik beresolusi 24-bit',
+      'CSS',
+      'PHP',
+      'HTML',
     ],
     correctIndex: 1,
     explanation:
-      'Chip suara klasik menghasilkan nada khas menggunakan gelombang Square, Triangle, Pulse, dan Noise.',
+      'PHP diproses oleh web server (seperti Apache/Nginx), sedangkan HTML dan CSS ditafsirkan langsung oleh browser.',
   },
   {
-    id: 'q-05',
-    topic: 'Arsitektur Aplikasi',
+    id: 'q-04',
+    topic: 'Python & Logika',
     question:
-      'Apa alasan formulir kontak pada halaman /contact terhubung ke endpoint backend Express?',
+      'Hal khas apa dalam bahasa pemrograman Python yang menentukan blok kode di dalam if, for, atau fungsi?',
     options: [
-      'Agar pesan divalidasi dan dicatat secara nyata, bukan sekadar simulasi pesan sukses palsu',
-      'Karena browser tidak bisa merender tag <form> tanpa Express',
-      'Untuk menggantikan seluruh fungsi CSS di frontend',
+      'Indentasi (spasi/tab di awal baris)',
+      'Tanda titik koma wajib di setiap akhir baris',
+      'Tag pembuka <?php dan ?>',
     ],
     correctIndex: 0,
     explanation:
-      'Validasi server memastikan setiap pesan terverifikasi dengan ID referensi dan timestamp asli sebelum dikonfirmasi.',
+      'Python memakai indentasi yang konsisten untuk menandai blok kode, bukan tanda kurung kurawal.',
+  },
+  {
+    id: 'q-05',
+    topic: 'Desain Grafis & Canva',
+    question:
+      'Mengapa kontras warna antara teks dan latar belakang sangat penting saat membuat poster di Canva?',
+    options: [
+      'Agar informasi utama mudah dibaca sekilas baik di layar HP maupun cetak',
+      'Supaya ukuran file gambar otomatis berubah menjadi audio',
+      'Karena Canva hanya mengizinkan satu jenis font per proyek',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Kontras yang jelas menjaga pesan tetap terbaca nyaman dan terlihat profesional oleh pembaca.',
   },
 ];

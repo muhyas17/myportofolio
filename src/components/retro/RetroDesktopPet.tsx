@@ -23,22 +23,22 @@ function buildRouteGuide(
   const nameSuffix = hasVisitorName ? `, ${visitorName}` : '';
   switch (path) {
     case '/':
-      return `Selamat datang${nameSuffix}. Klik ikon desktop atau Start untuk membuka profil, karya, dan mini-app.`;
+      return `Selamat datang${nameSuffix}! Ketuk tombol aplikasi atau menu Start untuk lihat profil, proyek, dan mini-app.`;
     case '/about':
-      return `Halaman Profil${nameSuffix}: riwayat SMK, PKL, skills, dan sertifikat.`;
+      return `Ini halaman Tentang Saya${nameSuffix}: ada riwayat SMK, pengalaman PKL, keahlian, dan sertifikat.`;
     case '/portfolio':
-      return `Arsip Portofolio${nameSuffix}: klik proyek untuk melihat detail pengerjaan.`;
+      return `Ini koleksi karya pilihan${nameSuffix}. Klik salah satu proyek untuk baca detail pengerjaannya.`;
     case '/contact':
-      return `Gunakan RetroMail ini untuk menghubungi pemilik${nameSuffix}.`;
+      return `Mau kirim pesan atau ajak kolaborasi${nameSuffix}? Pakai formulir RetroMail ini ya.`;
   }
 }
 
 const WORKSPACE_TIPS = [
-  'Tips: Arahkan kursor ke layar — mata dan badan NekoBit akan ikut menoleh.',
-  'Tips: Saat halaman digulir cepat ke atas, NekoBit ikut tertarik dan terbentur dinding kotaknya!',
-  'Tips: Menu Start berisi akses cepat 4 halaman, mini-app, dan tombol Ubah Nama.',
-  'Tips: Pixel Paint mendukung Pipet warna dan Ctrl+Z untuk Undo.',
-  'Tips: Skor tertinggi Snake 16-Bit tersimpan otomatis di browser.',
+  'Tips: Gerakkan kursor di layar—mata dan badan NekoBit bakal ikut menoleh.',
+  'Tips: Kalau kamu scroll cepat, NekoBit bisa ikut memantul di dalam kotaknya!',
+  'Tips: Buka menu Start di pojok kiri bawah buat akses cepat semua halaman, mini-app, atau ganti nama.',
+  'Tips: Di Pixel Paint ada fitur Pipet warna dan Ctrl+Z untuk Undo.',
+  'Tips: Skor tertinggi Snake 16-Bit tersimpan otomatis di browser kamu.',
 ];
 
 function NekoBitSprite({
@@ -509,15 +509,15 @@ export function RetroDesktopPet() {
     setAffectionCount((c) => c + 1);
     setMessage(
       hasVisitorName
-        ? `Terima kasih, ${visitorName}. NekoBit siap mendampingi Anda.`
-        : 'Terima kasih. NekoBit siap mendampingi Anda.',
+        ? `Makasih ya, ${visitorName}! NekoBit siap nemenin kamu keliling.`
+        : 'Makasih ya! NekoBit siap nemenin kamu keliling.',
     );
   };
 
   const handleSnack = () => {
     setMood('snack');
     setAffectionCount((c) => c + 1);
-    setMessage('Terima kasih atas camilan pixel-nya. NekoBit siap lanjut.');
+    setMessage('Asyik, dapet camilan pixel! NekoBit makin semangat.');
   };
 
   const handleNextTip = () => {
@@ -536,7 +536,7 @@ export function RetroDesktopPet() {
           initial={{opacity: 0, scale: 0.96, y: 6}}
           animate={{opacity: 1, scale: 1, y: 0}}
           transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-          className="retro-window w-72 sm:w-80 max-w-[calc(100vw-16px)] overflow-hidden pointer-events-auto"
+          className="w-72 sm:w-80 max-w-[calc(100vw-16px)] overflow-hidden pointer-events-auto border-2 border-[var(--border-ink)] bg-[color-mix(in_srgb,var(--surface-window)_82%,transparent)] backdrop-blur-md text-[var(--text-primary)] shadow-[inset_2px_2px_0px_rgba(255,255,255,0.45),inset_-2px_-2px_0px_rgba(0,0,0,0.18),var(--shadow-window)]"
           aria-label="NekoBit Desktop Pet Guide"
         >
           {/* Classic Title Bar */}
@@ -576,7 +576,7 @@ export function RetroDesktopPet() {
 
           <div className="p-3.5 space-y-3">
             {/* Pet Dialogue */}
-            <div className="retro-bevel-sunken p-3 space-y-1.5">
+            <div className="border-2 border-[var(--border-ink)] bg-[color-mix(in_srgb,var(--surface-inset)_76%,transparent)] shadow-[inset_2px_2px_0px_var(--bevel-dark),inset_-1px_-1px_0px_rgba(255,255,255,0.35)] p-3 space-y-1.5">
               <p className="font-pixel-hud text-[9px] text-[var(--text-muted)]">
                 NEKOBIT · DESKTOP COMPANION
               </p>
@@ -647,7 +647,7 @@ export function RetroDesktopPet() {
               isOpen ? 'Tutup dialog NekoBit' : 'Buka dialog NekoBit Desktop Pet'
             }
             title="NekoBit — Klik untuk interaksi & tips"
-            className={`pointer-events-auto retro-window px-1.5 sm:px-2 py-0.5 sm:py-1 flex items-center gap-1.5 transition-shadow hover:brightness-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-ink)] will-change-transform ${
+            className={`pointer-events-auto px-1.5 sm:px-2 py-0.5 sm:py-1 flex items-center gap-1.5 text-[var(--text-primary)] border-2 border-[var(--border-ink)] bg-[color-mix(in_srgb,var(--surface-window)_44%,transparent)] backdrop-blur-md shadow-[inset_1.5px_1.5px_0px_rgba(255,255,255,0.45),inset_-1.5px_-1.5px_0px_rgba(0,0,0,0.18),3px_3px_0px_rgba(18,22,36,0.38)] transition-all hover:bg-[color-mix(in_srgb,var(--surface-window)_64%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-ink)] will-change-transform ${
               isOpen ? 'ring-2 ring-[var(--border-ink)]' : ''
             }`}
           >

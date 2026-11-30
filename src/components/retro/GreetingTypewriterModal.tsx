@@ -14,8 +14,8 @@ export function GreetingTypewriterModal() {
   const fullGreetingText = useMemo(() => {
     const cleanName = visitorName.trim() || 'Teman';
     return (
-      `Halo ${cleanName}, selamat datang di portofolio kami!\n` +
-      `Kamu bisa melihat-lihat profil, pengalaman PKL, karya pilihan, hingga mencoba mini-app retro di ruang kerja ini.`
+      `Halo ${cleanName}, selamat datang di portofolio saya!\n` +
+      `Di sini kamu bisa melihat profil, pengalaman PKL, koleksi karya, sampai mencoba mini-app retro yang ada.`
     );
   }, [visitorName]);
 
@@ -78,14 +78,14 @@ export function GreetingTypewriterModal() {
         animate={{opacity: 1, scale: 1, y: 0}}
         transition={{duration: 0.18, ease: [0.16, 1, 0.3, 1]}}
         onClick={(e) => e.stopPropagation()}
-        className="retro-window w-full max-w-xl max-h-[82vh] flex flex-col overflow-hidden"
+        className="retro-window w-full max-w-xl max-h-[82dvh] flex flex-col overflow-hidden"
       >
         {/* Classic Title Bar */}
         <div className="flex items-center justify-between gap-3 px-3 py-2 bg-[var(--accent-sage)] text-[#141826] border-b-2 border-[var(--border-ink)]">
           <div className="flex items-center gap-2 min-w-0">
             <PixelComputerIcon className="w-4 h-4 shrink-0" />
             <h2 className="font-pixel-display text-base font-bold truncate">
-              Player_Ready.exe
+              Sambutan.exe
             </h2>
           </div>
           <button
@@ -111,7 +111,7 @@ export function GreetingTypewriterModal() {
             </div>
             <div className="min-w-0 space-y-0.5">
               <p className="font-pixel-hud text-[9px] text-[var(--text-muted)]">
-                STAGE 01 · WELCOME
+                SELAMAT DATANG
               </p>
               <p className="font-pixel-display text-lg sm:text-xl font-bold truncate">
                 {OWNER_PROFILE.displayName}
@@ -175,7 +175,7 @@ export function GreetingTypewriterModal() {
                 onClick={dismissGreetingPopup}
                 className="retro-pixel-btn bg-[var(--accent-yellow)] text-[#141826] min-h-[40px] px-4 py-2 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
               >
-                <span>Start Exploring</span>
+                <span>Mulai Jelajah</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

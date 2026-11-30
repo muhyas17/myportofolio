@@ -5,6 +5,7 @@ import {
   Briefcase,
   Code2,
   ExternalLink,
+  FileText,
   GraduationCap,
   MapPin,
   Sparkles,
@@ -18,28 +19,19 @@ import {
   EDUCATION_HISTORY,
   OWNER_PROFILE,
   PKL_EXPERIENCES,
-  SELECTED_ACTIVITIES,
   SKILLS_LIST,
 } from '../data/portfolioData';
 import type {CertificateItem} from '../types/portfolio';
 import {AppWindow} from '../components/retro/AppWindow';
+import {CVModal} from '../components/retro/CVModal';
 import {LogoLoop, type LogoItem} from '../components/retro/LogoLoop';
 import {PixelHudMeter} from '../components/retro/PixelHudMeter';
 import {ProfileCard} from '../components/retro/ProfileCard';
 import {TECH_STACK_LOGOS} from '../components/retro/TechStackLogos';
 import {
-  PixelGamepadIcon,
   PixelStarQuestIcon,
   PixelUserBadgeIcon,
 } from '../components/retro/PixelIcons';
-
-const SECTION_TABS = [
-  {id: 'about-overview', label: 'Profil'},
-  {id: 'about-education', label: 'Pendidikan'},
-  {id: 'about-skills', label: 'Keahlian'},
-  {id: 'about-certificates', label: 'Sertifikat'},
-  {id: 'about-activities', label: 'Aktivitas'},
-] as const;
 
 export function AboutView() {
   const {navigate} = useRouter();
@@ -48,6 +40,7 @@ export function AboutView() {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(
     null,
   );
+  const [cvOpen, setCvOpen] = useState(false);
   const [activeTechId, setActiveTechId] = useState<string>(
     TECH_STACK_LOGOS[0].id,
   );
@@ -103,9 +96,9 @@ export function AboutView() {
   );
 
   const skillCategories = [
-    'Frontend',
-    'Backend & Tools',
-    'Design & Pixel',
+    'Jaringan & Linux',
+    'Pemrograman & Web',
+    'Desain & Tools',
   ] as const;
 
   useEffect(() => {
@@ -117,43 +110,21 @@ export function AboutView() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedCert]);
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
-  };
-
   return (
     <div className="min-h-screen pb-24">
-      <main className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 py-4">
+      <main className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 py-4 space-y-6">
         <AppWindow
-          title="Profil_Pemain.app — Biodata, Pengalaman & Keahlian"
+          title="Tentang_Saya.app — Profil, Pengalaman & Keahlian"
           icon={<PixelUserBadgeIcon className="w-4 h-4" />}
           accent="sage"
           showWindowControls={false}
           bodyClassName="p-0"
         >
-          {/* Consistent Single-Row Scrollable Application Menu Bar */}
-          <nav
-            aria-label="Navigasi bagian halaman Profil"
-            className="px-3 sm:px-5 py-2 bg-[var(--surface-panel)] border-b-2 border-[var(--border-ink)] flex items-center gap-1.5 sm:gap-2 overflow-x-auto retro-scroll"
-          >
-            {SECTION_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => scrollToSection(tab.id)}
-                className="retro-control-btn min-h-[34px] px-3 py-1 font-gui text-[11px] font-bold whitespace-nowrap shrink-0"
-              >
-                {tab.label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="p-4 sm:p-6 md:p-8 space-y-10">
+          <div className="p-4 sm:p-6 md:p-8 space-y-8 sm:space-y-10">
             {/* Section 1: Balanced Profile Split */}
             <section
               id="about-overview"
-              className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center scroll-mt-4"
+              className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center"
             >
               {/* Left: Pure Focus on Semi-Retro ProfileCard */}
               <div className="md:col-span-5 lg:col-span-4 flex justify-center">
@@ -182,8 +153,8 @@ export function AboutView() {
                 <div className="space-y-1.5">
                   <p className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
                     {hasVisitorName
-                      ? `PLAYER 1 · ${visitorName.toUpperCase()}`
-                      : 'PROFIL KREATOR'}
+                      ? `HALO, ${visitorName.toUpperCase()}`
+                      : 'TENTANG SAYA'}
                   </p>
                   <h1 className="font-pixel-display text-3xl sm:text-4xl font-bold leading-tight [text-wrap:balance]">
                     {OWNER_PROFILE.displayName}
@@ -228,7 +199,7 @@ export function AboutView() {
                   </p>
                 </div>
 
-                <div className="pt-1 flex flex-wrap gap-3">
+                <div className="pt-1 flex flex-wrap gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => navigate('/portfolio')}
@@ -236,6 +207,14 @@ export function AboutView() {
                   >
                     <span>Lihat Portofolio</span>
                     <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCvOpen(true)}
+                    className="retro-pixel-btn bg-[var(--accent-sage)] text-[#141826] px-4 py-2.5 min-h-[40px] font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Lihat &amp; Cetak CV</span>
                   </button>
                   <button
                     type="button"
@@ -253,7 +232,7 @@ export function AboutView() {
             {/* Section 2: Education & PKL Experience */}
             <section
               id="about-education"
-              className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start scroll-mt-4"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start"
             >
               {/* Education Column */}
               <div className="space-y-4">
@@ -343,7 +322,7 @@ export function AboutView() {
             <hr className="border-t-2 border-[var(--border-ink)]/15" />
 
             {/* Section 3: Horizontal Split — Top: Skills HUD, Bottom: Website Tech Stack */}
-            <section id="about-skills" className="space-y-6 scroll-mt-4">
+            <section id="about-skills" className="space-y-6">
               {/* Top Half: Personal Skills HUD (3-column row) */}
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
@@ -354,7 +333,7 @@ export function AboutView() {
                     </h2>
                   </div>
                   <span className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
-                    SKILLS HUD
+                    SKILLS
                   </span>
                 </div>
 
@@ -387,9 +366,9 @@ export function AboutView() {
                               <PixelHudMeter
                                 value={skill.levelUnits}
                                 tone={
-                                  cat === 'Frontend'
+                                  cat === 'Jaringan & Linux'
                                     ? 'sage'
-                                    : cat === 'Backend & Tools'
+                                    : cat === 'Pemrograman & Web'
                                       ? 'teal'
                                       : 'lavender'
                                 }
@@ -414,7 +393,7 @@ export function AboutView() {
                     </h2>
                   </div>
                   <span className="font-pixel-hud text-[10px] text-[var(--text-muted)] tabular-nums">
-                    {TECH_STACK_LOGOS.length} STACK · INTERAKTIF
+                    {TECH_STACK_LOGOS.length} STACK
                   </span>
                 </div>
 
@@ -482,7 +461,7 @@ export function AboutView() {
             <hr className="border-t-2 border-[var(--border-ink)]/15" />
 
             {/* Section 4: Certificates & Achievements */}
-            <section id="about-certificates" className="space-y-5 scroll-mt-4">
+            <section id="about-certificates" className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                 <div className="flex items-center gap-2 min-w-0">
                   <Award className="w-5 h-5 shrink-0" />
@@ -491,7 +470,7 @@ export function AboutView() {
                   </h2>
                 </div>
                 <span className="font-pixel-hud text-[10px] text-[var(--text-muted)] tabular-nums">
-                  {CERTIFICATES_LIST.length} ARSIP
+                  {CERTIFICATES_LIST.length} DOKUMEN
                 </span>
               </div>
 
@@ -536,54 +515,35 @@ export function AboutView() {
                 ))}
               </div>
             </section>
-
-            <hr className="border-t-2 border-[var(--border-ink)]/15" />
-
-            {/* Section 5: Activities & Interests (Clean Full-Width Grid) */}
-            <section id="about-activities" className="space-y-5 scroll-mt-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <PixelGamepadIcon className="w-5 h-5 shrink-0" />
-                  <h2 className="font-pixel-display text-xl sm:text-2xl font-bold leading-snug">
-                    Aktivitas & Minat
-                  </h2>
-                </div>
-                <span className="font-pixel-hud text-[10px] text-[var(--text-muted)] tabular-nums">
-                  {SELECTED_ACTIVITIES.length} KEGIATAN
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {SELECTED_ACTIVITIES.map((act, idx) => (
-                  <article
-                    key={act.id}
-                    className={`retro-bevel-sunken p-4 sm:p-5 space-y-2 flex flex-col justify-between ${
-                      SELECTED_ACTIVITIES.length % 2 === 1 &&
-                      idx === SELECTED_ACTIVITIES.length - 1
-                        ? 'sm:col-span-2 lg:col-span-1'
-                        : ''
-                    }`}
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2 text-xs font-gui text-[var(--text-muted)]">
-                        <span>{act.category}</span>
-                        <span className="tabular-nums font-bold">
-                          {act.period}
-                        </span>
-                      </div>
-                      <h3 className="font-pixel-display text-base font-bold leading-snug">
-                        {act.title}
-                      </h3>
-                      <p className="font-body text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
-                        {act.description}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
           </div>
         </AppWindow>
+
+        <footer className="hidden sm:flex retro-window px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs font-gui text-[var(--text-muted)]">
+          <span>Retro Arcade · {OWNER_PROFILE.displayName}</span>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="hover:underline text-[var(--text-primary)]"
+            >
+              Home
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/portfolio')}
+              className="hover:underline text-[var(--text-primary)]"
+            >
+              Portfolio
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="hover:underline text-[var(--text-primary)]"
+            >
+              Contact
+            </button>
+          </div>
+        </footer>
       </main>
 
       {/* Retro Certificate Inspector Modal */}
@@ -630,15 +590,15 @@ export function AboutView() {
               </h3>
 
               <div className="retro-bevel-sunken p-3.5 space-y-2 text-xs font-body">
-                <div className="flex justify-between gap-2">
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-[var(--text-muted)]">Penerbit</span>
-                  <span className="font-semibold text-right">
+                  <span className="font-semibold text-right break-words">
                     {selectedCert.issuer}
                   </span>
                 </div>
-                <div className="flex justify-between gap-2">
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-[var(--text-muted)]">Nomor Kredensial</span>
-                  <span className="font-mono text-right">
+                  <span className="font-mono text-right break-all">
                     {selectedCert.credentialId ?? 'Belum dicantumkan'}
                   </span>
                 </div>
@@ -682,6 +642,7 @@ export function AboutView() {
           </div>
         </div>
       )}
+      <CVModal isOpen={cvOpen} onClose={() => setCvOpen(false)} />
     </div>
   );
 }

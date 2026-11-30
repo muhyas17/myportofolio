@@ -5,6 +5,7 @@ import {
   Copy,
   ExternalLink,
   Mail,
+  Phone,
   Send,
 } from 'lucide-react';
 import {useRouter} from '../context/RouterContext';
@@ -51,6 +52,7 @@ export function ContactView() {
     null,
   );
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedDraft, setCopiedDraft] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -60,6 +62,17 @@ export function ContactView() {
       window.setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
       setCopiedEmail(false);
+    }
+  };
+
+  const handleCopyPhone = async () => {
+    if (!OWNER_PROFILE.phone) return;
+    try {
+      await navigator.clipboard.writeText(OWNER_PROFILE.phone);
+      setCopiedPhone(true);
+      window.setTimeout(() => setCopiedPhone(false), 2200);
+    } catch {
+      setCopiedPhone(false);
     }
   };
 
@@ -156,7 +169,12 @@ export function ContactView() {
       }
 
       setReceipt({id: data.id, receivedAt: data.receivedAt});
-      setForm({name: '', email: '', subject: '', message: ''});
+      setForm({
+        name: hasVisitorName ? visitorName : '',
+        email: '',
+        subject: '',
+        message: '',
+      });
     } catch {
       setStaticHandoff(cleanDraft);
     } finally {
@@ -168,7 +186,7 @@ export function ContactView() {
     <div className="min-h-screen pb-24">
       <main className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 py-4 space-y-6">
         <AppWindow
-          title="Arcade_Mail.exe — Communication Center"
+          title="RetroMail.exe — Kirim Pesan"
           icon={<PixelMailIcon className="w-4 h-4" />}
           accent="pink"
           showWindowControls={false}
@@ -179,22 +197,22 @@ export function ContactView() {
             <aside className="lg:col-span-5 xl:col-span-4 border-b-2 lg:border-b-0 lg:border-r-2 border-[var(--border-ink)] bg-[var(--surface-panel)]/50 p-5 md:p-6 space-y-6">
               <div className="space-y-2">
                 <p className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
-                  CO-OP & CONTACT
+                  KONTAK LANGSUNG
                 </p>
                 <h1 className="font-pixel-display text-2xl sm:text-3xl font-bold [text-wrap:balance]">
                   Mari Terhubung
                 </h1>
                 <p className="font-body text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
                   {hasVisitorName
-                    ? `Halo ${visitorName}, terbuka untuk diskusi proyek, magang, maupun kolaborasi.`
-                    : 'Terbuka untuk diskusi proyek web, magang, dan kolaborasi.'}
+                    ? `Halo ${visitorName}, silakan hubungi saya kalau mau ngobrol soal proyek web, magang, atau kolaborasi.`
+                    : 'Terbuka untuk diskusi proyek web, kesempatan magang, maupun kolaborasi.'}
                 </p>
               </div>
 
               {/* Direct Email Card */}
               <div className="retro-bevel-sunken p-4 space-y-3">
                 <div className="font-pixel-hud text-[9px] text-[var(--text-muted)]">
-                  DIRECT EMAIL
+                  EMAIL
                 </div>
                 <p className="font-body text-xs sm:text-sm font-semibold break-all text-[var(--text-primary)]">
                   {OWNER_PROFILE.email}
@@ -203,7 +221,7 @@ export function ContactView() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="retro-control-btn px-3 py-1.5 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
+                    className="retro-control-btn min-h-[36px] px-3 py-1.5 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
                   >
                     {copiedEmail ? (
                       <>
@@ -213,26 +231,64 @@ export function ContactView() {
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
+                        <span>Salin Email</span>
                       </>
                     )}
                   </button>
                   <a
                     href={`mailto:${OWNER_PROFILE.email}?subject=${encodeURIComponent(
-                      'Halo dari Retro Digital Workspace',
+                      'Halo dari Portofolio Muhammad Yazdan',
                     )}`}
-                    className="retro-pixel-btn bg-[var(--accent-yellow)] text-[#1c221e] px-3 py-1.5 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
+                    className="retro-pixel-btn bg-[var(--accent-yellow)] text-[#1c221e] min-h-[36px] px-3 py-1.5 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
                   >
                     <Mail className="w-3.5 h-3.5" />
-                    <span>Mail App</span>
+                    <span>Buka Email</span>
                   </a>
                 </div>
               </div>
 
+              {/* Direct Phone / WhatsApp Card */}
+              {OWNER_PROFILE.phone && (
+                <div className="retro-bevel-sunken p-4 space-y-3">
+                  <div className="font-pixel-hud text-[9px] text-[var(--text-muted)]">
+                    TELEPON / WHATSAPP
+                  </div>
+                  <p className="font-body text-xs sm:text-sm font-semibold tabular-nums text-[var(--text-primary)]">
+                    {OWNER_PROFILE.phone}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyPhone}
+                      className="retro-control-btn min-h-[36px] px-3 py-1.5 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
+                    >
+                      {copiedPhone ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" />
+                          <span>Tersalin</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Salin Nomor</span>
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={`tel:${OWNER_PROFILE.phone}`}
+                      className="retro-control-btn min-h-[36px] px-3 py-1.5 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                      <span>Telepon</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+
               {/* GitHub & Social Accounts */}
               <div className="space-y-2.5">
                 <h2 className="font-pixel-hud text-[10px] text-[var(--text-muted)]">
-                  GITHUB & SOCIAL PROFILES
+                  TAUTAN LAINNYA
                 </h2>
                 <ul className="space-y-2">
                   {OWNER_PROFILE.socialLinks.map((social) => (
@@ -241,7 +297,7 @@ export function ContactView() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="retro-control-btn w-full px-3 py-2 flex items-center justify-between gap-2 text-xs font-gui"
+                        className="retro-control-btn w-full min-h-[38px] px-3 py-2 flex items-center justify-between gap-2 text-xs font-gui"
                       >
                         <span className="font-semibold">{social.label}</span>
                         <span className="flex items-center gap-1.5 text-[var(--text-muted)] truncate">
@@ -268,10 +324,10 @@ export function ContactView() {
             <section className="lg:col-span-7 xl:col-span-8 p-5 md:p-7 space-y-5 flex flex-col justify-between">
               <div className="pb-3 border-b-2 border-[var(--border-ink)]/15 space-y-1">
                 <h2 className="font-pixel-display text-xl font-bold">
-                  Compose Message
+                  Tulis Pesan
                 </h2>
                 <p className="font-body text-xs text-[var(--text-muted)]">
-                  To: {OWNER_PROFILE.displayName} ({OWNER_PROFILE.email})
+                  Kepada: {OWNER_PROFILE.displayName} ({OWNER_PROFILE.email})
                 </p>
               </div>
 
@@ -282,7 +338,7 @@ export function ContactView() {
                 >
                   <div className="font-pixel-display font-bold text-base flex items-center gap-2">
                     <Check className="w-4 h-4 stroke-[2.5]" />
-                    <span>Pesan Tercatat di Server</span>
+                    <span>Pesan Terkirim</span>
                   </div>
                   <p className="font-body text-xs">
                     ID Referensi: <strong className="font-mono">{receipt.id}</strong> ·{' '}
@@ -303,13 +359,12 @@ export function ContactView() {
                     <div className="space-y-1">
                       <div className="font-pixel-display font-bold text-base flex items-center gap-2">
                         <Mail className="w-4 h-4 shrink-0" />
-                        <span>Siap Dikirim via Email (Mode Statis)</span>
+                        <span>Siap Dikirim lewat Aplikasi Email</span>
                       </div>
                       <p className="font-body text-xs leading-relaxed">
-                        Halaman ini sedang berjalan di hosting statis tanpa server
-                        backend. Draf pesan Anda sudah tervalidasi — klik tombol
-                        di bawah untuk langsung mengirim lewat aplikasi email atau
-                        salin teksnya.
+                        Halaman ini sedang berjalan tanpa server backend. Pesanmu
+                        sudah tervalidasi—klik tombol di bawah untuk langsung
+                        mengirim lewat aplikasi email atau salin teksnya.
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -371,7 +426,7 @@ export function ContactView() {
                       onChange={(e) =>
                         setForm((prev) => ({...prev, name: e.target.value}))
                       }
-                      placeholder="Nama lengkap Anda"
+                      placeholder="Nama kamu"
                       className="w-full retro-bevel-sunken px-3 py-2 font-body text-base sm:text-sm text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--border-ink)]"
                     />
                     {fieldErrors.name && (
@@ -470,7 +525,7 @@ export function ContactView() {
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <p className="font-body text-xs text-[var(--text-muted)]">
-                    Validasi form & dukungan mailto: aktif.
+                    Validasi otomatis & mendukung kirim lewat aplikasi email.
                   </p>
 
                   <button
@@ -479,7 +534,7 @@ export function ContactView() {
                     className="w-full sm:w-auto retro-pixel-btn bg-[var(--accent-sage)] text-[#1c221e] px-5 py-2.5 min-h-[42px] font-gui text-[11px] font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-wait"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>{isSubmitting ? 'Mengirim...' : 'Send Message'}</span>
+                    <span>{isSubmitting ? 'Mengirim...' : 'Kirim Pesan'}</span>
                   </button>
                 </div>
               </form>
@@ -487,15 +542,15 @@ export function ContactView() {
           </div>
         </AppWindow>
 
-        <footer className="retro-window px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-gui text-[var(--text-muted)]">
-          <span>Retro Arcade Workspace · {OWNER_PROFILE.displayName}</span>
+        <footer className="hidden sm:flex retro-window px-5 py-3 flex-wrap items-center justify-between gap-3 text-xs font-gui text-[var(--text-muted)]">
+          <span>Retro Arcade · {OWNER_PROFILE.displayName}</span>
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => navigate('/')}
               className="hover:underline text-[var(--text-primary)]"
             >
-              Desktop Home
+              Home
             </button>
             <button
               type="button"
