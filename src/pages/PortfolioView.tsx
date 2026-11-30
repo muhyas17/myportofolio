@@ -51,7 +51,7 @@ export function PortfolioView() {
       : activeCategory.replace(/[\s/]+/g, '_');
 
   return (
-    <div className="min-h-screen pb-16">
+    <div className="min-h-screen pb-24">
       <main className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 py-4 space-y-6">
         <AppWindow
           title="Cartridge_Explorer.exe — Portfolio Archive"

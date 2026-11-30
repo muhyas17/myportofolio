@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import type {RoutePath} from '../types/portfolio';
+import {getBasePath} from '../utils/basePath';
 
 interface RouterContextValue {
   currentPath: RoutePath;
@@ -20,8 +21,17 @@ const VALID_ROUTES: readonly RoutePath[] = [
   '/contact',
 ];
 
+const BASE_PREFIX = getBasePath().replace(/\/+$/, '');
+
 function normalizePath(pathname: string): RoutePath {
-  const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  let relativePath = pathname;
+  if (
+    BASE_PREFIX &&
+    (relativePath === BASE_PREFIX || relativePath.startsWith(`${BASE_PREFIX}/`))
+  ) {
+    relativePath = relativePath.slice(BASE_PREFIX.length) || '/';
+  }
+  const clean = relativePath === '/' ? '/' : relativePath.replace(/\/+$/, '');
   if ((VALID_ROUTES as readonly string[]).includes(clean)) {
     return clean as RoutePath;
   }
@@ -50,7 +60,12 @@ export function RouterProvider({children}: {children: ReactNode}) {
         window.scrollTo({top: 0, behavior: 'smooth'});
         return;
       }
-      window.history.pushState({}, '', to);
+      const fullUrl = BASE_PREFIX
+        ? to === '/'
+          ? `${BASE_PREFIX}/`
+          : `${BASE_PREFIX}${to}`
+        : to;
+      window.history.pushState({}, '', fullUrl);
       setCurrentPath(to);
       window.scrollTo({top: 0, behavior: 'auto'});
     },

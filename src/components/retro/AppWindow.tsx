@@ -137,6 +137,8 @@ export function AppWindow({
           left: x,
           top: y,
           width: width ? `${width}px` : undefined,
+          maxWidth: 'calc(100vw - 24px)',
+          maxHeight: `calc(100dvh - ${Math.max(64, Math.round(y) + 60)}px)`,
           zIndex,
         }
     : undefined;
@@ -149,11 +151,7 @@ export function AppWindow({
       style={floatingStyle}
       onMouseDown={() => onFocus?.()}
       className={`retro-window flex flex-col overflow-hidden ${
-        isMaximized
-          ? 'h-[calc(100dvh-72px)]'
-          : draggable
-            ? 'max-h-[calc(100dvh-64px)]'
-            : ''
+        isMaximized ? 'h-[calc(100dvh-72px)]' : ''
       } ${className}`}
       aria-label={title}
     >

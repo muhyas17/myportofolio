@@ -23,6 +23,7 @@ export interface LogoItem {
   href?: string;
   hoverColor?: string;
   ariaLabel?: string;
+  selected?: boolean;
 }
 
 export interface LogoLoopProps {
@@ -1399,6 +1400,7 @@ export const LogoLoop = memo(function LogoLoop({
                   key={key}
                   role="listitem"
                   data-color={item.hoverColor ? '' : undefined}
+                  data-selected={item.selected ? 'true' : undefined}
                   style={
                     item.hoverColor
                       ? ({

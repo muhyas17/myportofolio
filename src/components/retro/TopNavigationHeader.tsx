@@ -1,6 +1,7 @@
 import {useRouter} from '../../context/RouterContext';
 import {useTheme} from '../../context/ThemeContext';
 import type {RoutePath} from '../../types/portfolio';
+import {withBase} from '../../utils/basePath';
 import {GooeyNav} from './GooeyNav';
 
 const ROUTES: {path: RoutePath; label: string}[] = [
@@ -31,7 +32,7 @@ export function TopNavigationHeader() {
           className="order-1 inline-flex items-center gap-2 font-pixel-display text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-ink)]"
         >
           <img
-            src="/assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png"
+            src={withBase('assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png')}
             alt=""
             aria-hidden="true"
             className="w-7 h-7 object-contain shrink-0 [image-rendering:pixelated]"
@@ -40,7 +41,7 @@ export function TopNavigationHeader() {
         </button>
 
         {/* Zone 2: 4 Primary Route Links with Gooey Toggle Animation */}
-        <div className="order-3 md:order-2 w-full md:w-auto flex justify-center border-t border-[var(--border-ink)]/15 pt-1.5 md:border-t-0 md:pt-0">
+        <div className="order-3 md:order-2 w-full md:w-auto min-w-0 flex justify-center border-t border-[var(--border-ink)]/15 pt-1.5 md:border-t-0 md:pt-0">
           <GooeyNav
             items={GOOEY_ITEMS}
             activeIndex={activeIndex}

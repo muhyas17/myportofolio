@@ -12,8 +12,11 @@ import {useRouter} from '../../context/RouterContext';
 import {useSession} from '../../context/SessionContext';
 import {useTheme} from '../../context/ThemeContext';
 import {OWNER_PROFILE} from '../../data/portfolioData';
+import {withBase} from '../../utils/basePath';
 
-const BRAND_LOGO_URL = '/assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png';
+const BRAND_LOGO_URL = withBase(
+  'assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png',
+);
 
 function playStartupChime() {
   try {

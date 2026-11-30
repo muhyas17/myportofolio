@@ -75,25 +75,31 @@ export function AboutView() {
 
   const techLoopItems = useMemo<LogoItem[]>(
     () =>
-      TECH_STACK_LOGOS.map((tech) => ({
-        id: tech.id,
-        title: tech.title,
-        hoverColor: tech.hoverColor,
-        ariaLabel: `${tech.title} — ${tech.group}`,
-        node: (
-          <button
-            type="button"
-            onMouseEnter={() => setActiveTechId(tech.id)}
-            onFocus={() => setActiveTechId(tech.id)}
-            onClick={() => setActiveTechId(tech.id)}
-            aria-label={`Lihat peran ${tech.title}`}
-            className="retro-logoloop-btn"
-          >
-            {tech.icon}
-          </button>
-        ),
-      })),
-    [],
+      TECH_STACK_LOGOS.map((tech) => {
+        const isSelected = tech.id === activeTechId;
+        return {
+          id: tech.id,
+          title: tech.title,
+          hoverColor: tech.hoverColor,
+          selected: isSelected,
+          ariaLabel: `${tech.title} — ${tech.group}`,
+          node: (
+            <button
+              type="button"
+              onMouseEnter={() => setActiveTechId(tech.id)}
+              onFocus={() => setActiveTechId(tech.id)}
+              onClick={() => setActiveTechId(tech.id)}
+              data-selected={isSelected ? 'true' : undefined}
+              aria-pressed={isSelected}
+              aria-label={`Lihat peran ${tech.title}`}
+              className="retro-logoloop-btn"
+            >
+              {tech.icon}
+            </button>
+          ),
+        };
+      }),
+    [activeTechId],
   );
 
   const skillCategories = [
@@ -117,7 +123,7 @@ export function AboutView() {
   };
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="min-h-screen pb-24">
       <main className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 py-4">
         <AppWindow
           title="Profil_Pemain.app — Biodata, Pengalaman & Keahlian"
@@ -413,15 +419,15 @@ export function AboutView() {
                 </div>
 
                 <div className="retro-logoloop-stage">
-                  <div className="overflow-hidden py-4 sm:py-5 lg:py-6">
+                  <div className="overflow-hidden py-3 sm:py-4 lg:py-5">
                     <LogoLoop
                       logos={techLoopItems}
                       speed={
                         viewportTier === 'mobile'
-                          ? 46
+                          ? 44
                           : viewportTier === 'tablet'
-                            ? 56
-                            : 62
+                            ? 54
+                            : 60
                       }
                       direction="left"
                       logoHeight={
@@ -433,35 +439,35 @@ export function AboutView() {
                       }
                       gap={
                         viewportTier === 'mobile'
-                          ? 28
+                          ? 26
                           : viewportTier === 'tablet'
-                            ? 36
-                            : 44
+                            ? 34
+                            : 42
                       }
                       hoverSpeed={0}
                       scaleOnHover
                       fadeOut
-                      fadeOutWidth={viewportTier === 'mobile' ? 0.07 : 0.1}
+                      fadeOutWidth={viewportTier === 'mobile' ? 0.06 : 0.09}
                       labels="below"
-                      muted={0.25}
+                      muted={0.22}
                       draggable
-                      intro
+                      intro={false}
                       ariaLabel="Bahasa pemrograman dan teknologi pembuat situs ini"
                     />
                   </div>
 
                   {/* Retro Inspector Bar synced with hovered / clicked logo */}
-                  <div className="border-t-2 border-[var(--border-ink)]/20 bg-[var(--surface-card)] px-3.5 sm:px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5 lg:gap-6">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                  <div className="border-t-2 border-[var(--border-ink)]/25 bg-[var(--surface-card)] px-3.5 sm:px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-6">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
                       <span
                         aria-hidden="true"
                         className="inline-block w-2.5 h-2.5 shrink-0 border border-[var(--border-ink)]"
                         style={{backgroundColor: activeTech.hoverColor}}
                       />
-                      <span className="font-pixel-display text-sm sm:text-base font-bold">
+                      <span className="font-pixel-display text-sm sm:text-base font-bold text-[var(--text-primary)]">
                         {activeTech.title}
                       </span>
-                      <span className="font-gui text-[11px] font-semibold text-[var(--text-muted)]">
+                      <span className="font-gui text-[11px] font-semibold text-[var(--text-muted)] break-words">
                         · {activeTech.group} · {activeTech.roleLabel}
                       </span>
                     </div>
@@ -590,7 +596,7 @@ export function AboutView() {
           onClick={() => setSelectedCert(null)}
         >
           <div
-            className="retro-window w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden"
+            className="retro-window w-full max-w-lg max-h-[82dvh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 px-3 py-2 bg-[var(--accent-yellow)] text-[#1c221e] border-b-2 border-[var(--border-ink)]">

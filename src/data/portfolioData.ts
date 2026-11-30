@@ -10,6 +10,11 @@ import type {
   SkillItem,
   WebTechItem,
 } from '../types/portfolio';
+import avatarRetroCreatorImg from '../assets/images/avatar_retro_creator_1795817929821.jpg';
+import projectPixelExplorerImg from '../assets/images/project_pixel_explorer_1795817930724.jpg';
+import projectRetroOsImg from '../assets/images/project_retro_os_1795817930285.jpg';
+import projectRetroMailImg from '../assets/images/project_retromail_app_1795817931094.jpg';
+import retroDeskHeroImg from '../assets/images/retro_desk_hero_1795817929268.jpg';
 
 export const OWNER_PROFILE: OwnerProfile = {
   displayName: 'Kreator Portofolio',
@@ -24,8 +29,8 @@ export const OWNER_PROFILE: OwnerProfile = {
     'Portofolio bergaya komputer klasik yang merangkum perjalanan belajar selama di SMK, pengalaman Praktik Kerja Lapangan (PKL), hingga persiapan studi lanjut di bidang teknologi web.',
   backgroundStory:
     'Ketertarikan pada antarmuka klasik berawal dari kejelasan, kesederhanaan, dan responsivitas aplikasi desktop lama, lalu dipadukan dengan teknologi web modern.',
-  avatarUrl: '/src/assets/images/avatar_retro_creator_1795817929821.jpg',
-  deskHeroUrl: '/src/assets/images/retro_desk_hero_1795817929268.jpg',
+  avatarUrl: avatarRetroCreatorImg,
+  deskHeroUrl: retroDeskHeroImg,
   email: 'halo.portofolio@example.com',
   githubUrl: 'https://github.com/placeholder-username',
   githubHandle: 'github.com/kreator-retro',
@@ -278,7 +283,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'Menyesuaikan tata letak mobile agar rapi tanpa drag paksa.',
     ],
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Motion', 'Express'],
-    imageUrl: '/src/assets/images/project_retro_os_1795817930285.jpg',
+    imageUrl: projectRetroOsImg,
     liveDemoUrl: null,
     sourceCodeUrl: null,
     featured: true,
@@ -299,7 +304,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'Menambahkan pencarian instan serta pratinjau metadata.',
     ],
     technologies: ['TypeScript', 'React', 'CSS Grid', 'JSON Data'],
-    imageUrl: '/src/assets/images/project_pixel_explorer_1795817930724.jpg',
+    imageUrl: projectPixelExplorerImg,
     liveDemoUrl: null,
     sourceCodeUrl: null,
     featured: true,
@@ -320,7 +325,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'Tombol salin email dan fallback mailto: bawaan perangkat.',
     ],
     technologies: ['Express', 'TypeScript', 'React', 'REST API'],
-    imageUrl: '/src/assets/images/project_retromail_app_1795817931094.jpg',
+    imageUrl: projectRetroMailImg,
     liveDemoUrl: null,
     sourceCodeUrl: null,
     featured: true,
@@ -341,7 +346,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'Dokumentasi penggunaan komponen untuk tim.',
     ],
     technologies: ['React', 'Tailwind CSS', 'Accessibility'],
-    imageUrl: '/src/assets/images/retro_desk_hero_1795817929268.jpg',
+    imageUrl: retroDeskHeroImg,
     liveDemoUrl: null,
     sourceCodeUrl: null,
     featured: false,

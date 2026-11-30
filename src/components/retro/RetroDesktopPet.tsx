@@ -525,14 +525,14 @@ export function RetroDesktopPet() {
   const activeMood: PetMood = cageMotion.bonkEdge ? 'bonk' : mood;
 
   return (
-    <div className="fixed bottom-14 right-3 sm:right-4 z-[55] flex flex-col items-end gap-2 pointer-events-none">
+    <div className="fixed bottom-14 right-2 sm:right-4 z-[55] flex flex-col items-end gap-2 pointer-events-none">
       {/* Expanded NekoBit Dialog Bubble */}
       {isPetVisible && isOpen && (
         <motion.section
           initial={{opacity: 0, scale: 0.96, y: 6}}
           animate={{opacity: 1, scale: 1, y: 0}}
           transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-          className="retro-window w-72 sm:w-80 max-w-[calc(100vw-24px)] overflow-hidden pointer-events-auto"
+          className="retro-window w-72 sm:w-80 max-w-[calc(100vw-16px)] overflow-hidden pointer-events-auto"
           aria-label="NekoBit Desktop Pet Guide"
         >
           {/* Classic Title Bar */}
@@ -612,65 +612,66 @@ export function RetroDesktopPet() {
         </motion.section>
       )}
 
-      {/* Auto Back-to-Top Button (appears when scrolled down) */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            type="button"
-            initial={{opacity: 0, y: 10, scale: 0.92}}
-            animate={{opacity: 1, y: 0, scale: 1}}
-            exit={{opacity: 0, y: 10, scale: 0.92}}
-            transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-            onClick={handleScrollToTop}
-            aria-label="Naik ke atas halaman"
-            title="Naik ke atas"
-            className="pointer-events-auto retro-pixel-btn bg-[var(--accent-yellow)] text-[#141826] min-h-[36px] px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 font-gui text-[11px] font-bold whitespace-nowrap"
-          >
-            <ArrowUp className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>Ke Atas</span>
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {/* Compact Side-by-Side Dock: Back-to-Top + Living Pixel Sprite Cage */}
+      <div className="flex items-end justify-end gap-2">
+        <AnimatePresence>
+          {showScrollTop && (
+            <motion.button
+              type="button"
+              initial={{opacity: 0, y: 8, scale: 0.92}}
+              animate={{opacity: 1, y: 0, scale: 1}}
+              exit={{opacity: 0, y: 8, scale: 0.92}}
+              transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
+              onClick={handleScrollToTop}
+              aria-label="Naik ke atas halaman"
+              title="Naik ke atas"
+              className="pointer-events-auto retro-pixel-btn bg-[var(--accent-yellow)] text-[#141826] min-h-[36px] px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 font-gui text-[11px] font-bold whitespace-nowrap"
+            >
+              <ArrowUp className="w-3.5 h-3.5 stroke-[2.5]" />
+              <span>Ke Atas</span>
+            </motion.button>
+          )}
+        </AnimatePresence>
 
-      {/* Living Pixel Sprite Cage */}
-      {isPetVisible && (
-        <button
-          ref={petButtonRef}
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-expanded={isOpen}
-          aria-label={
-            isOpen ? 'Tutup dialog NekoBit' : 'Buka dialog NekoBit Desktop Pet'
-          }
-          title="NekoBit — Klik untuk interaksi & tips"
-          style={{
-            transform: `translateY(${cageMotion.cageJoltY.toFixed(1)}px)`,
-          }}
-          className={`pointer-events-auto retro-window px-2 py-1 flex items-center gap-1.5 transition-shadow hover:brightness-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-ink)] ${
-            isOpen ? 'ring-2 ring-[var(--border-ink)]' : ''
-          }`}
-        >
-          <NekoBitSprite
-            mood={activeMood}
-            eyeOffset={eyeOffset}
-            bodyLean={bodyLean}
-            facingLeft={facingLeft}
-            cageMotion={cageMotion}
-          />
-          <div className="hidden sm:flex flex-col items-start pr-1 text-left">
-            <span className="font-pixel-display text-xs font-bold leading-none">
-              NekoBit
-            </span>
-            <span className="font-gui text-[10px] text-[var(--text-muted)] leading-tight">
-              {cageMotion.bonkEdge
-                ? 'Duk!!'
-                : isOpen
-                  ? 'Tutup'
-                  : 'Pemandu'}
-            </span>
-          </div>
-        </button>
-      )}
+        {isPetVisible && (
+          <button
+            ref={petButtonRef}
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-label={
+              isOpen ? 'Tutup dialog NekoBit' : 'Buka dialog NekoBit Desktop Pet'
+            }
+            title="NekoBit — Klik untuk interaksi & tips"
+            style={{
+              transform: `translateY(${cageMotion.cageJoltY.toFixed(1)}px)`,
+            }}
+            className={`pointer-events-auto retro-window px-1.5 sm:px-2 py-0.5 sm:py-1 flex items-center gap-1.5 transition-shadow hover:brightness-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-ink)] ${
+              isOpen ? 'ring-2 ring-[var(--border-ink)]' : ''
+            }`}
+          >
+            <NekoBitSprite
+              mood={activeMood}
+              eyeOffset={eyeOffset}
+              bodyLean={bodyLean}
+              facingLeft={facingLeft}
+              cageMotion={cageMotion}
+            />
+            <div className="hidden sm:flex flex-col items-start pr-1 text-left">
+              <span className="font-pixel-display text-xs font-bold leading-none">
+                NekoBit
+              </span>
+              <span className="font-gui text-[10px] text-[var(--text-muted)] leading-tight">
+                {cageMotion.bonkEdge
+                  ? 'Duk!!'
+                  : isOpen
+                    ? 'Tutup'
+                    : 'Pemandu'}
+              </span>
+            </div>
+          </button>
+        )}
+      </div>
     </div>
   );
 }

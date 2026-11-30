@@ -33,7 +33,7 @@ export function ProjectInspectorModal({
       onClick={onClose}
     >
       <div
-        className="retro-window w-full max-w-3xl max-h-[82vh] flex flex-col overflow-hidden"
+        className="retro-window w-full max-w-3xl max-h-[82dvh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Title Bar */}

@@ -13,6 +13,7 @@ import {OWNER_PROFILE} from '../data/portfolioData';
 import {AppWindow} from '../components/retro/AppWindow';
 import {ImageWithFallback} from '../components/retro/ImageWithFallback';
 import {PixelMailIcon} from '../components/retro/PixelIcons';
+import projectRetroMailImg from '../assets/images/project_retromail_app_1795817931094.jpg';
 
 interface FormState {
   name: string;
@@ -24,6 +25,13 @@ interface FormState {
 interface SubmissionReceipt {
   id: string;
   receivedAt: string;
+}
+
+interface StaticHandoffDraft {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
 }
 
 export function ContactView() {
@@ -39,7 +47,11 @@ export function ContactView() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
+  const [staticHandoff, setStaticHandoff] = useState<StaticHandoffDraft | null>(
+    null,
+  );
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedDraft, setCopiedDraft] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -68,16 +80,43 @@ export function ContactView() {
     return errors;
   };
 
+  const buildDraftPayload = (draft: StaticHandoffDraft) => ({
+    mailtoHref: `mailto:${OWNER_PROFILE.email}?subject=${encodeURIComponent(
+      `[Portofolio] ${draft.subject}`,
+    )}&body=${encodeURIComponent(
+      `Nama: ${draft.name}\nEmail: ${draft.email}\n\n${draft.message}`,
+    )}`,
+    plainText: `Kepada: ${OWNER_PROFILE.email}\nSubjek: ${draft.subject}\nDari: ${draft.name} (${draft.email})\n\n${draft.message}`,
+  });
+
+  const handleCopyDraft = async (draft: StaticHandoffDraft) => {
+    try {
+      await navigator.clipboard.writeText(buildDraftPayload(draft).plainText);
+      setCopiedDraft(true);
+      window.setTimeout(() => setCopiedDraft(false), 2200);
+    } catch {
+      setCopiedDraft(false);
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setServerError(null);
     setReceipt(null);
+    setStaticHandoff(null);
 
     const clientErrors = validateClient();
     if (Object.keys(clientErrors).length > 0) {
       setFieldErrors(clientErrors);
       return;
     }
+
+    const cleanDraft: StaticHandoffDraft = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      subject: form.subject.trim(),
+      message: form.message.trim(),
+    };
 
     setFieldErrors({});
     setIsSubmitting(true);
@@ -86,13 +125,17 @@ export function ContactView() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject.trim(),
-          message: form.message.trim(),
-        }),
+        body: JSON.stringify(cleanDraft),
       });
+
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+
+      if (!isJson || res.status === 404 || res.status === 405) {
+        // Static host (e.g. GitHub Pages) has no Express /api/contact backend
+        setStaticHandoff(cleanDraft);
+        return;
+      }
 
       const data = (await res.json()) as {
         ok?: boolean;
@@ -115,16 +158,14 @@ export function ContactView() {
       setReceipt({id: data.id, receivedAt: data.receivedAt});
       setForm({name: '', email: '', subject: '', message: ''});
     } catch {
-      setServerError(
-        'Tidak dapat terhubung ke server lokal. Gunakan tombol mailto: di panel kiri sebagai alternatif.',
-      );
+      setStaticHandoff(cleanDraft);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen pb-16">
+    <div className="min-h-screen pb-24">
       <main className="w-full max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 py-4 space-y-6">
         <AppWindow
           title="Arcade_Mail.exe — Communication Center"
@@ -215,7 +256,7 @@ export function ContactView() {
 
               <div className="border-2 border-[var(--border-ink)] overflow-hidden bg-[var(--surface-panel)]">
                 <ImageWithFallback
-                  src="/src/assets/images/project_retromail_app_1795817931094.jpg"
+                  src={projectRetroMailImg}
                   alt="Retro mail and audio workspace pixel art"
                   titleFallback="RetroMail Studio"
                   className="w-full aspect-[4/3] object-cover"
@@ -251,6 +292,55 @@ export function ContactView() {
                   </p>
                 </div>
               )}
+
+              {staticHandoff && (() => {
+                const {mailtoHref} = buildDraftPayload(staticHandoff);
+                return (
+                  <div
+                    role="status"
+                    className="border-2 border-[var(--border-ink)] bg-[var(--accent-yellow)] text-[#141826] p-4 space-y-3"
+                  >
+                    <div className="space-y-1">
+                      <div className="font-pixel-display font-bold text-base flex items-center gap-2">
+                        <Mail className="w-4 h-4 shrink-0" />
+                        <span>Siap Dikirim via Email (Mode Statis)</span>
+                      </div>
+                      <p className="font-body text-xs leading-relaxed">
+                        Halaman ini sedang berjalan di hosting statis tanpa server
+                        backend. Draf pesan Anda sudah tervalidasi — klik tombol
+                        di bawah untuk langsung mengirim lewat aplikasi email atau
+                        salin teksnya.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={mailtoHref}
+                        className="retro-pixel-btn bg-[var(--accent-sage)] text-[#141826] px-3.5 py-2 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Buka Aplikasi Email</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyDraft(staticHandoff)}
+                        className="retro-control-btn px-3.5 py-2 font-gui text-[11px] font-bold inline-flex items-center gap-1.5"
+                      >
+                        {copiedDraft ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Pesan Tersalin</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            <span>Salin Pesan</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {serverError && (
                 <div
@@ -294,7 +384,7 @@ export function ContactView() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-email"
-                      className="block font-gui text-[11px] font-bold"
+                      className="block font-gui text-xs font-semibold"
                     >
                       Alamat Email
                     </label>
@@ -322,7 +412,7 @@ export function ContactView() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="contact-subject"
-                    className="block font-gui text-[11px] font-bold"
+                    className="block font-gui text-xs font-semibold"
                   >
                     Subjek Pesan
                   </label>
@@ -350,7 +440,7 @@ export function ContactView() {
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="contact-message"
-                      className="block font-gui text-[11px] font-bold"
+                      className="block font-gui text-xs font-semibold"
                     >
                       Pesan
                     </label>
@@ -380,7 +470,7 @@ export function ContactView() {
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <p className="font-body text-xs text-[var(--text-muted)]">
-                    Validasi server aktif.
+                    Validasi form & dukungan mailto: aktif.
                   </p>
 
                   <button

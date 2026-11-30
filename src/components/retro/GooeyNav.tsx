@@ -951,29 +951,32 @@ export function GooeyNav({
       wake();
     };
 
-    const resizeObserver = new ResizeObserver(() => {
+    const handleRemeasure = () => {
+      if (disposed) return;
       measure();
       if (!drops.length) settle(target < 0 ? indexRef.current : target);
       else render();
-    });
+    };
+
+    const resizeObserver = new ResizeObserver(handleRemeasure);
     resizeObserver.observe(stage);
     resizeObserver.observe(list);
 
     list.addEventListener('pointerover', onOver);
     list.addEventListener('pointerleave', onLeave);
+    window.addEventListener('resize', handleRemeasure, {passive: true});
+    document.fonts?.addEventListener?.('loadingdone', handleRemeasure);
 
     measure();
     settle(indexRef.current);
-    document.fonts?.ready.then(() => {
-      if (disposed) return;
-      measure();
-      if (!drops.length) settle(target);
-    });
+    document.fonts?.ready.then(handleRemeasure);
 
     engineRef.current = {
       go: (index: number) => go(index, true),
       refresh: () => {
-        render();
+        measure();
+        if (!drops.length) settle(target < 0 ? indexRef.current : target);
+        else render();
         wake();
       },
     };
@@ -984,6 +987,8 @@ export function GooeyNav({
       resizeObserver.disconnect();
       list.removeEventListener('pointerover', onOver);
       list.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('resize', handleRemeasure);
+      document.fonts?.removeEventListener?.('loadingdone', handleRemeasure);
       if (gl && pipeline) {
         gl.deleteBuffer(pipeline.buffer);
         gl.deleteProgram(pipeline.program);

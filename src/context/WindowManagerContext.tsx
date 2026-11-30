@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from 'react';
@@ -149,6 +150,21 @@ export function WindowManagerProvider({children}: {children: ReactNode}) {
   const [activeWindowId, setActiveWindowId] = useState<HomeWindowId | null>(
     'welcome',
   );
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (typeof window === 'undefined' || window.innerWidth < 1024) return;
+      setWindows((prev) =>
+        prev.map((w) => {
+          const clamped = clampPositionToViewport(w.x, w.y, w.width);
+          if (clamped.x === w.x && clamped.y === w.y) return w;
+          return {...w, x: clamped.x, y: clamped.y};
+        }),
+      );
+    };
+    window.addEventListener('resize', handleResize, {passive: true});
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const getNextZ = (list: DesktopWindowState[]) =>
     list.reduce((max, item) => Math.max(max, item.zIndex), 10) + 1;

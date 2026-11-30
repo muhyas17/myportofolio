@@ -546,7 +546,7 @@ export function HomeDesktopView() {
         >
           {/* Left Desktop Shortcuts (Clean 2-Column Icon Grid) */}
           <aside
-            className="absolute top-5 left-5 z-10 w-[224px] grid grid-cols-2 gap-2.5"
+            className="absolute top-5 left-5 z-10 w-[224px] max-h-[calc(100dvh-76px)] overflow-y-auto retro-scroll pr-1 grid grid-cols-2 gap-2.5"
             aria-label="Desktop Shortcuts"
           >
             {shortcuts.map((sc) => {
@@ -608,7 +608,7 @@ export function HomeDesktopView() {
       </div>
 
       {/* TABLET & MOBILE PURPOSE-DESIGNED OS EXPERIENCE (< 1024px) */}
-      <div className="lg:hidden max-w-3xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 pb-16 space-y-5">
+      <div className="lg:hidden max-w-3xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 pb-24 space-y-5">
         {/* Touch-friendly Workspace App Launcher Grid */}
         <section aria-label="Arcade and Workspace Launcher" className="retro-window p-3">
           <div className="flex items-center justify-between pb-2 mb-3 border-b-2 border-[var(--border-ink)]/15">

@@ -26,6 +26,7 @@ import {
   PixelSynthIcon,
 } from './PixelIcons';
 import {RetroBatteryHearts} from './RetroBatteryHearts';
+import {withBase} from '../../utils/basePath';
 
 const NAV_ITEMS: {path: RoutePath; label: string; icon: typeof Home}[] = [
   {path: '/', label: 'Home', icon: Home},
@@ -124,14 +125,14 @@ export function DesktopTaskbar() {
       {startOpen && (
         <div
           ref={menuRef}
-          className="fixed bottom-14 left-2 z-[70] w-72 retro-window p-0"
+          className="fixed bottom-14 left-2 z-[70] w-72 max-w-[calc(100vw-16px)] retro-window p-0"
           role="menu"
           aria-label="Workspace Start Menu"
         >
           <div className="flex items-center justify-between px-3 py-2 bg-[var(--accent-sage)] text-[#141826] border-b-2 border-[var(--border-ink)]">
             <div className="flex items-center gap-2 min-w-0">
               <img
-                src="/assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png"
+                src={withBase('assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png')}
                 alt=""
                 aria-hidden="true"
                 className="w-7 h-7 object-contain shrink-0 [image-rendering:pixelated]"
@@ -157,7 +158,7 @@ export function DesktopTaskbar() {
             </button>
           </div>
 
-          <div className="p-2 space-y-1 max-h-[75vh] overflow-y-auto retro-scroll">
+          <div className="p-2 space-y-1 max-h-[calc(100dvh-132px)] overflow-y-auto retro-scroll">
             <p className="px-2 py-1 font-pixel-hud text-[9px] text-[var(--text-muted)]">
               PRIMARY PAGES
             </p>
@@ -328,7 +329,7 @@ export function DesktopTaskbar() {
             }`}
           >
             <img
-              src="/assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png"
+              src={withBase('assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png')}
               alt=""
               aria-hidden="true"
               className="w-5 h-5 object-contain shrink-0 [image-rendering:pixelated]"
@@ -409,19 +410,19 @@ export function DesktopTaskbar() {
             {theme === 'light' ? (
               <>
                 <Moon className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Dark</span>
+                <span className="hidden md:inline">Dark</span>
               </>
             ) : (
               <>
                 <Sun className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Light</span>
+                <span className="hidden md:inline">Light</span>
               </>
             )}
           </button>
 
           <RetroBatteryHearts />
 
-          <div className="hidden sm:flex h-8 px-2.5 items-center retro-bevel-sunken font-pixel-hud text-[10px] tabular-nums shrink-0">
+          <div className="hidden md:flex h-8 px-2.5 items-center retro-bevel-sunken font-pixel-hud text-[10px] tabular-nums shrink-0">
             {clockText || '12:00'}
           </div>
         </div>
