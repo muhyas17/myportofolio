@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/aistudio/Retro_Pixel__my__Orbit_Logo_9c7f17e8.png"
+    />
+    <title>Retro Arcade Workspace — 16-Bit Personal Portfolio</title>
+    <meta
+      name="description"
+      content="Personal branding and creative portfolio website with a soft 16-bit retro arcade & classic desktop GUI aesthetic."
+    />
+    <meta property="og:title" content="Retro Arcade Workspace — 16-Bit Personal Portfolio" />
+    <meta
+      property="og:description"
+      content="Personal branding and creative portfolio website with a soft 16-bit retro arcade & classic desktop GUI aesthetic."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rdw-theme');
+          if (saved !== 'light') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

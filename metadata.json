@@ -1,0 +1,8 @@
+{
+  "name": "Retro Digital Workspace",
+  "description": "Personal branding and creative portfolio website inspired by classic desktop computing, hybrid Win95 GUI, and 16-bit pixel art HUD aesthetics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
