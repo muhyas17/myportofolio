@@ -2,8 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -12,20 +11,24 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: "pages"
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
@@ -33,13 +36,13 @@ jobs:
       - name: Type check
         run: npm run lint
 
-      - name: Build production bundle
-        run: npm run build
+      - name: Build with Pages base path
+        run: npm run build -- --base="${{ steps.pages.outputs.base_path }}/"
 
-      - name: Add SPA fallback for GitHub Pages
+      - name: SPA fallback for GitHub Pages
         run: cp dist/index.html dist/404.html
 
-      - name: Upload Pages artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
