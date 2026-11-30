@@ -856,11 +856,18 @@ export function FaultyTerminal({
       gl.bindVertexArray(null);
     };
 
+    const isMobileGpu =
+      window.matchMedia?.('(pointer: coarse)').matches ||
+      window.innerWidth < 768;
+    const minFrameMs = isMobileGpu ? 40 : 0;
+    let lastDrawNow = 0;
+
     const resize = () => {
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const maxDpr = isMobileGpu ? 1 : 2;
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, maxDpr);
       view.columns = Math.min(1, view.width / view.height / 1.5);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
@@ -873,8 +880,13 @@ export function FaultyTerminal({
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      if (minFrameMs > 0 && lastDrawNow > 0 && now - lastDrawNow < minFrameMs) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastDrawNow = now;
       const s = settingsRef.current;
-      const dt = last ? clamp((now - last) / 1000, 0.001, 1 / 20) : 1 / 60;
+      const dt = last ? clamp((now - last) / 1000, 0.001, 0.1) : 1 / 60;
       last = now;
       clock += dt;
       if (!s.pause && !reduce) iTime += dt * s.timeScale;
@@ -919,6 +931,7 @@ export function FaultyTerminal({
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
       const {x, y, inside} = locate(event);
       const was = pointer.inside;
       pointer.inside = inside;

@@ -1051,6 +1051,24 @@
   opacity: 0.85;
 }
 
+@media (max-width: 767px), (pointer: coarse) {
+  .gooey-nav--framed {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .profile-card__holo {
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: calc(var(--pc-holo) * 0.14);
+  }
+
+  .profile-card__holo-glow,
+  .profile-card__holo-shift {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

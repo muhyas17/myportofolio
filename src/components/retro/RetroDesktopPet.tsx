@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState, type RefObject} from 'react';
 import {
   ArrowUp,
   Compass,
@@ -13,14 +13,7 @@ import {useSession} from '../../context/SessionContext';
 import type {RoutePath} from '../../types/portfolio';
 
 type PetMood = 'idle' | 'happy' | 'snack' | 'bonk';
-
-interface CageMotionState {
-  offsetY: number;
-  squashX: number;
-  squashY: number;
-  cageJoltY: number;
-  bonkEdge: 'top' | 'bottom' | null;
-}
+type BonkEdge = 'top' | 'bottom' | null;
 
 function buildRouteGuide(
   path: RoutePath,
@@ -51,26 +44,26 @@ const WORKSPACE_TIPS = [
 function NekoBitSprite({
   mood,
   eyeOffset,
-  bodyLean,
+  bodyShift,
   facingLeft,
-  cageMotion,
+  bonkEdge,
+  spriteWrapRef,
 }: {
   mood: PetMood;
   eyeOffset: {x: number; y: number};
-  bodyLean: {x: number; y: number; tilt: number};
+  bodyShift: {x: number; y: number};
   facingLeft: boolean;
-  cageMotion: CageMotionState;
+  bonkEdge: BonkEdge;
+  spriteWrapRef: RefObject<HTMLSpanElement | null>;
 }) {
-  const localLeanX = bodyLean.x * (facingLeft ? -1 : 1);
-  const totalX = bodyLean.x;
-  const totalY = bodyLean.y + cageMotion.offsetY;
+  const localLeanX = bodyShift.x * (facingLeft ? -1 : 1);
 
   return (
     <span
       className="relative inline-flex items-center justify-center w-12 h-[52px] overflow-hidden"
     >
       {/* Impact sparks when bonking against the top or bottom wall of the cage */}
-      {cageMotion.bonkEdge === 'top' && (
+      {bonkEdge === 'top' && (
         <svg
           viewBox="0 0 24 6"
           className="absolute top-0 inset-x-0 w-full h-1.5 pointer-events-none"
@@ -82,7 +75,7 @@ function NekoBitSprite({
           <rect x="16" y="1" width="2" height="2" fill="#F4C95D" />
         </svg>
       )}
-      {cageMotion.bonkEdge === 'bottom' && (
+      {bonkEdge === 'bottom' && (
         <svg
           viewBox="0 0 24 6"
           className="absolute bottom-0 inset-x-0 w-full h-1.5 pointer-events-none"
@@ -96,10 +89,8 @@ function NekoBitSprite({
       )}
 
       <span
+        ref={spriteWrapRef}
         className="inline-flex items-center justify-center will-change-transform"
-        style={{
-          transform: `translate(${totalX.toFixed(1)}px, ${totalY.toFixed(1)}px) rotate(${bodyLean.tilt.toFixed(1)}deg) scale(${cageMotion.squashX.toFixed(3)}, ${cageMotion.squashY.toFixed(3)})`,
-        }}
       >
         <svg
           viewBox="0 0 24 24"
@@ -122,7 +113,7 @@ function NekoBitSprite({
 
           {/* Upper body & head subtly shifts toward cursor */}
           <g
-            transform={`translate(${(localLeanX * 0.45).toFixed(2)}, ${(bodyLean.y * 0.35).toFixed(2)})`}
+            transform={`translate(${(localLeanX * 0.45).toFixed(2)}, ${(bodyShift.y * 0.35).toFixed(2)})`}
           >
             {/* Ears */}
             <rect x="4" y="3" width="3" height="3" fill="#1A1E2E" />
@@ -223,17 +214,13 @@ export function RetroDesktopPet() {
 
   // Anchored on the side — eyes & body follow cursor, and scroll inertia pulls NekoBit inside its cage
   const [eyeOffset, setEyeOffset] = useState({x: 0, y: 0});
-  const [bodyLean, setBodyLean] = useState({x: 0, y: 0, tilt: 0});
+  const [bodyShift, setBodyShift] = useState({x: 0, y: 0});
   const [facingLeft, setFacingLeft] = useState(true);
-  const [cageMotion, setCageMotion] = useState<CageMotionState>({
-    offsetY: 0,
-    squashX: 1,
-    squashY: 1,
-    cageJoltY: 0,
-    bonkEdge: null,
-  });
+  const [bonkEdge, setBonkEdge] = useState<BonkEdge>(null);
 
   const petButtonRef = useRef<HTMLButtonElement>(null);
+  const spriteWrapRef = useRef<HTMLSpanElement>(null);
+  const leanRef = useRef({x: 0, y: 0, tilt: 0});
   const physicsRef = useRef({
     y: 0,
     vy: 0,
@@ -241,11 +228,28 @@ export function RetroDesktopPet() {
     squashY: 1,
     cageY: 0,
     bonkTime: 0,
-    bonkEdge: null as 'top' | 'bottom' | null,
+    bonkEdge: null as BonkEdge,
+    renderedBonkEdge: null as BonkEdge,
     rafId: 0,
     lastFrame: 0,
     lastScrollY: typeof window !== 'undefined' ? window.scrollY : 0,
   });
+
+  const syncDomTransform = useCallback(() => {
+    const phys = physicsRef.current;
+    const lean = leanRef.current;
+    if (spriteWrapRef.current) {
+      const totalX = lean.x;
+      const totalY = lean.y + phys.y;
+      spriteWrapRef.current.style.transform = `translate3d(${totalX.toFixed(1)}px, ${totalY.toFixed(1)}px, 0) rotate(${lean.tilt.toFixed(1)}deg) scale(${phys.squashX.toFixed(3)}, ${phys.squashY.toFixed(3)})`;
+    }
+    if (petButtonRef.current) {
+      petButtonRef.current.style.transform =
+        Math.abs(phys.cageY) < 0.05
+          ? ''
+          : `translate3d(0, ${phys.cageY.toFixed(1)}px, 0)`;
+    }
+  }, []);
 
   useEffect(() => {
     setMessage(buildRouteGuide(currentPath, visitorName, hasVisitorName));
@@ -316,13 +320,12 @@ export function RetroDesktopPet() {
         }
       }
 
-      setCageMotion({
-        offsetY: phys.y,
-        squashX: phys.squashX,
-        squashY: phys.squashY,
-        cageJoltY: phys.cageY,
-        bonkEdge: phys.bonkEdge,
-      });
+      if (phys.renderedBonkEdge !== phys.bonkEdge) {
+        phys.renderedBonkEdge = phys.bonkEdge;
+        setBonkEdge(phys.bonkEdge);
+      }
+
+      syncDomTransform();
 
       const settled =
         Math.abs(phys.y) < 0.06 &&
@@ -338,21 +341,19 @@ export function RetroDesktopPet() {
         phys.squashY = 1;
         phys.cageY = 0;
         phys.bonkEdge = null;
+        if (phys.renderedBonkEdge !== null) {
+          phys.renderedBonkEdge = null;
+          setBonkEdge(null);
+        }
         phys.rafId = 0;
-        setCageMotion({
-          offsetY: 0,
-          squashX: 1,
-          squashY: 1,
-          cageJoltY: 0,
-          bonkEdge: null,
-        });
+        syncDomTransform();
       } else {
         phys.rafId = requestAnimationFrame(step);
       }
     };
 
     phys.rafId = requestAnimationFrame(step);
-  }, []);
+  }, [syncDomTransform]);
 
   // Track page + container scroll and wheel inertia for "Back to Top" & NekoBit cage physics
   useEffect(() => {
@@ -447,6 +448,7 @@ export function RetroDesktopPet() {
       Math.min(max, Math.max(min, v));
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       const rect = petButtonRef.current?.getBoundingClientRect();
       const petCenterX = rect
         ? rect.left + rect.width / 2
@@ -467,17 +469,19 @@ export function RetroDesktopPet() {
       if (!prefersReduced) {
         const nx = clampVal(dx / 360, -1, 1);
         const ny = clampVal(dy / 300, -1, 1);
-        setBodyLean({
+        leanRef.current = {
           x: nx * 2.2,
           y: ny * 1.4,
           tilt: nx * 7,
-        });
+        };
+        setBodyShift({x: nx * 2.2, y: ny * 1.4});
+        syncDomTransform();
       }
     };
 
     window.addEventListener('pointermove', onPointerMove, {passive: true});
     return () => window.removeEventListener('pointermove', onPointerMove);
-  }, [isPetVisible]);
+  }, [isPetVisible, syncDomTransform]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -522,7 +526,7 @@ export function RetroDesktopPet() {
     setTipIndex((i) => i + 1);
   };
 
-  const activeMood: PetMood = cageMotion.bonkEdge ? 'bonk' : mood;
+  const activeMood: PetMood = bonkEdge ? 'bonk' : mood;
 
   return (
     <div className="fixed bottom-14 right-2 sm:right-4 z-[55] flex flex-col items-end gap-2 pointer-events-none">
@@ -643,30 +647,24 @@ export function RetroDesktopPet() {
               isOpen ? 'Tutup dialog NekoBit' : 'Buka dialog NekoBit Desktop Pet'
             }
             title="NekoBit — Klik untuk interaksi & tips"
-            style={{
-              transform: `translateY(${cageMotion.cageJoltY.toFixed(1)}px)`,
-            }}
-            className={`pointer-events-auto retro-window px-1.5 sm:px-2 py-0.5 sm:py-1 flex items-center gap-1.5 transition-shadow hover:brightness-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-ink)] ${
+            className={`pointer-events-auto retro-window px-1.5 sm:px-2 py-0.5 sm:py-1 flex items-center gap-1.5 transition-shadow hover:brightness-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-ink)] will-change-transform ${
               isOpen ? 'ring-2 ring-[var(--border-ink)]' : ''
             }`}
           >
             <NekoBitSprite
               mood={activeMood}
               eyeOffset={eyeOffset}
-              bodyLean={bodyLean}
+              bodyShift={bodyShift}
               facingLeft={facingLeft}
-              cageMotion={cageMotion}
+              bonkEdge={bonkEdge}
+              spriteWrapRef={spriteWrapRef}
             />
             <div className="hidden sm:flex flex-col items-start pr-1 text-left">
               <span className="font-pixel-display text-xs font-bold leading-none">
                 NekoBit
               </span>
               <span className="font-gui text-[10px] text-[var(--text-muted)] leading-tight">
-                {cageMotion.bonkEdge
-                  ? 'Duk!!'
-                  : isOpen
-                    ? 'Tutup'
-                    : 'Pemandu'}
+                {bonkEdge ? 'Duk!!' : isOpen ? 'Tutup' : 'Pemandu'}
               </span>
             </div>
           </button>
